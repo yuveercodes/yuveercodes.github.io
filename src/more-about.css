@@ -1,0 +1,45 @@
+.more-about{background:#f5f3ff;padding-bottom:80px}
+.more-film{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(35px,6vw,90px);align-items:center}
+.more-film-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:38px;min-height:560px;padding:30px 35px 27px;background:#1b09b7;color:#fff;isolation:isolate}
+.more-film-art::after{content:'';position:absolute;inset:12px;border:1px solid #ffffff50;pointer-events:none;z-index:-1}
+.more-film-art-top{display:flex;justify-content:space-between;align-items:center;font-size:8px}.more-film-art-top>span:last-child{font:300 30px/1 'Space Grotesk',Arial,sans-serif}
+.more-film-art h3{font:500 clamp(43px,5vw,76px)/.95 'Space Grotesk',Arial,sans-serif;letter-spacing:-.065em;margin:0;position:relative;z-index:1}.more-film-art h3 em{font:italic 1.35em/.95 'Instrument Serif',Georgia,serif;letter-spacing:-.035em}
+.more-film-art-bottom{font-size:8px;line-height:1.6;letter-spacing:.08em}
+.more-film-copy>.archive-micro{font-size:9px}.more-film-copy h4{font:500 clamp(30px,3vw,44px)/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.05em;margin:22px 0}
+.more-film-copy>p{font:400 15px/1.8 'DM Sans',Arial,sans-serif;margin:18px 0;max-width:640px}
+.more-film-awards{display:grid;grid-template-columns:1fr 1fr;gap:25px;border-block:1px solid #1b09b733;padding:24px 0;margin:30px 0}
+.more-film-awards dt{font:500 clamp(23px,2.5vw,34px)/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.045em}.more-film-awards dd{font:400 11px/1.5 'Space Grotesk',Arial,sans-serif;margin:8px 0 0}
+.more-visual-link{display:flex;align-items:center;justify-content:space-between;gap:20px;width:max-content;max-width:100%;border-bottom:1px solid currentColor;padding:10px 0;font:500 10px/1.5 'Space Grotesk',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}.more-visual-link svg{flex:none;transition:transform .25s}.more-visual-link:hover svg{transform:translate(3px,-3px)}
+.more-event-films{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(35px,6vw,90px);align-items:center;margin:35px 0 0;padding:25px 0;border-block:1px solid #1b09b733}
+.more-event-films img{width:100%;height:170px;object-fit:cover;object-position:center 42%;filter:saturate(.65)}
+.more-event-films figcaption>.archive-micro{font-size:9px}.more-event-films p{font:400 14px/1.75 'DM Sans',Arial,sans-serif;margin:14px 0 0;max-width:610px}
+.more-subheading{display:flex;align-items:baseline;justify-content:space-between;gap:25px;margin:65px 0 28px}.more-subheading>.archive-micro{font-size:9px}
+.more-subheading h3{font:500 clamp(34px,4vw,57px)/1.05 'Space Grotesk',Arial,sans-serif;letter-spacing:-.06em;margin:0}.more-subheading h3 em{font:italic 1.15em 'Instrument Serif',Georgia,serif;letter-spacing:-.025em}
+.more-experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.more-experience{display:flex;flex-direction:column;align-items:flex-start;padding:32px 35px 30px;border:1px solid #1b09b733;background:#fff;min-width:0}
+.more-experience>.archive-micro{font-size:9px}.more-experience h4{font:500 clamp(27px,3vw,42px)/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.055em;margin:18px 0 25px}
+.more-experience>p{font:400 14px/1.8 'DM Sans',Arial,sans-serif;margin:0 0 20px}
+.more-experience .more-program{font:500 11px/1.6 'Space Grotesk',Arial,sans-serif;max-width:350px;padding-bottom:20px;border-bottom:1px solid #1b09b726;margin-bottom:24px}
+.more-data-stat{display:flex;align-items:center;gap:22px;margin:0 0 24px}.more-data-stat>span{font:500 clamp(43px,4.8vw,67px)/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.07em;white-space:nowrap}.more-data-stat i{font:italic .8em 'Instrument Serif',Georgia,serif}.more-data-stat>p{font:400 10px/1.5 'Space Grotesk',Arial,sans-serif;margin:0}
+.more-experience .more-work-result{margin:auto 0 0;padding-top:20px;border-top:1px solid #1b09b726;width:100%;font:500 12px/1.6 'Space Grotesk',Arial,sans-serif}
+.more-work-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:5px}.more-work-tags>span{border:1px solid #1b09b74d;border-radius:999px;padding:7px 10px;font:400 9px/1 'Space Grotesk',Arial,sans-serif}
+.more-stories{display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px}
+.more-story{padding:26px 0 0;border-top:1px solid #1b09b755;min-width:0}.more-story>.archive-micro{font-size:8px;letter-spacing:.08em}
+.more-story h4{font:500 clamp(27px,2.7vw,39px)/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.05em;margin:22px 0}.more-story h4 em{font:italic 1.15em 'Instrument Serif',Georgia,serif;letter-spacing:-.025em}
+.more-story>p{font:400 14px/1.8 'DM Sans',Arial,sans-serif;margin:0 0 18px}
+.more-story blockquote{font:italic clamp(30px,3.3vw,47px)/1.07 'Instrument Serif',Georgia,serif;letter-spacing:-.03em;margin:25px 0 0}
+.project-detail-contributions{margin:32px 0}.project-detail-contributions h3,.project-detail-note h3{font:500 23px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-.045em;margin:0 0 20px}
+.project-detail-contributions dl{margin:0}.project-detail-contributions dl>div{display:grid;grid-template-columns:135px 1fr;gap:25px;padding:17px 0;border-top:1px solid #1b09b726}.project-detail-contributions dt{font:600 11px/1.6 'Space Grotesk',Arial,sans-serif;margin:2px 0 0}.project-detail-contributions dd{font:400 14px/1.75 'DM Sans',Arial,sans-serif;margin:0}
+.project-detail-note{padding:25px;background:#f4f1ff;margin:30px 0}.project-detail-note h3{font-size:20px;margin-bottom:15px}.project-detail-note p{font:400 14px/1.75 'DM Sans',Arial,sans-serif;margin:0}
+.project-more-link{display:flex;align-items:center;gap:12px;font:500 9px 'Space Grotesk',Arial,sans-serif;letter-spacing:.06em;white-space:nowrap;padding:7px 0}.project-more-link svg{transition:transform .25s}.project-more-link:hover svg{transform:translateY(3px)}
+@media(max-width:1000px){.more-film,.more-event-films{gap:35px;grid-template-columns:1fr 1.1fr}.more-film-art{min-height:500px;padding:28px}.more-film-copy>p{font-size:14px}.more-film-awards{gap:18px}.more-film-awards dt{font-size:26px}.more-experience{padding:28px}.more-data-stat{gap:16px}.more-data-stat>span{font-size:49px}.more-stories{gap:22px}.more-story>p{font-size:13px}}
+@media(max-width:760px){
+  .more-film{grid-template-columns:1fr;gap:30px}.more-film-art{min-height:0;aspect-ratio:1.05;padding:30px;gap:25px}.more-film-art h3{font-size:clamp(45px,9vw,72px)}.more-film-copy h4{font-size:36px;margin:18px 0}.more-film-copy>p{font-size:14px}.more-film-awards{margin:24px 0;padding:22px 0}.more-film-awards dt{font-size:31px}
+  .more-event-films{grid-template-columns:1fr;gap:22px;margin-top:30px}.more-event-films img{height:210px}.more-event-films p{font-size:13px}
+  .more-subheading{display:block;margin-top:45px;margin-bottom:24px}.more-subheading h3{font-size:43px;margin-top:16px}
+  .more-experience-grid{grid-template-columns:1fr;gap:20px}.more-experience{padding:27px}.more-experience h4{font-size:35px;margin:18px 0 24px}.more-data-stat>span{font-size:61px}.more-data-stat{gap:25px}.more-experience>p{font-size:14px}
+  .more-stories{grid-template-columns:1fr;gap:30px}.more-story h4{font-size:35px;margin:19px 0}.more-story>p{font-size:14px;max-width:560px}.more-story blockquote{font-size:44px}
+  .project-detail-contributions dl>div{grid-template-columns:1fr;gap:8px;padding:18px 0}.project-detail-note{padding:22px}
+}
+@media(max-width:560px){.more-about{padding-bottom:55px}.more-film-art{min-height:360px;aspect-ratio:auto;padding:28px}.more-film-art h3{font-size:46px}.more-film-art h3 em{font-size:1.28em}.more-film-art-top,.more-film-art-bottom{font-size:7px}.more-film-copy h4{font-size:31px}.more-film-awards dt{font-size:27px}.more-film-awards dd{font-size:10px}.more-visual-link{font-size:9px}.more-event-films img{height:175px}.more-subheading h3{font-size:38px}.more-experience{padding:25px}.more-experience h4{font-size:31px}.more-data-stat{gap:18px}.more-data-stat>span{font-size:55px}.more-data-stat>p{font-size:9px}.more-work-tags{gap:6px}.more-work-tags>span{font-size:8px;padding:7px 9px}.project-more-link{font-size:7px;gap:6px}.more-story h4{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.more-visual-link svg,.project-more-link svg{transition:none}}

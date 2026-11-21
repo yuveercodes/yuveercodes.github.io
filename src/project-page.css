@@ -1,0 +1,20 @@
+.detail-page{max-width:1440px;margin:0 auto;padding:calc(var(--site-nav-height) + 55px) clamp(24px,7vw,110px) 65px;color:#1b09b7;background:#fff;min-height:100svh;overflow-wrap:anywhere}
+.detail-back,.detail-external,.detail-next a{display:inline-flex;align-items:center;gap:14px;font:500 12px/1.5 'Space Grotesk',Arial,sans-serif}
+.detail-back{padding-block:8px;border-bottom:1px solid #1b09b740}
+.detail-header{margin-top:65px;border-bottom:1px solid #1b09b730;padding-bottom:26px}
+.detail-page h1{font:500 clamp(48px,7.5vw,112px)/1.04 'Space Grotesk',Arial,sans-serif;letter-spacing:-.065em;margin:22px 0 35px;max-width:1100px}
+.detail-deck{font:400 clamp(20px,2.5vw,32px)/1.45 'DM Sans',Arial,sans-serif;max-width:850px}
+.detail-outcome{font:500 12px/1.6 'Space Grotesk',Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin-top:35px}
+.detail-content{max-width:860px;margin:55px auto 80px}
+.detail-content p,.detail-role dd,.detail-about section>p:not(.archive-micro){font:400 17px/1.8 'DM Sans',Arial,sans-serif}
+.detail-content h2,.detail-about h2{font:500 clamp(28px,3.5vw,43px)/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.04em}
+.detail-role{margin-top:65px}.detail-role dl{margin-top:30px}.detail-role dl>div{display:grid;grid-template-columns:1fr 2fr;gap:30px;border-top:1px solid #1b09b730;padding:25px 0}
+.detail-role dt{font:500 17px/1.5 'Space Grotesk',Arial,sans-serif}.detail-role dd{margin:0}
+.detail-note{margin-block:45px;padding:clamp(22px,4vw,40px);background:#f1eeff}.detail-note h2{font-size:28px;margin-top:0}.detail-note p:last-child{margin-bottom:0}
+.detail-content figure{margin:55px 0}.detail-content figure img{width:100%;height:auto}.detail-content figcaption{font:500 10px/1.6 'Space Grotesk',Arial,sans-serif;margin-top:15px;text-transform:uppercase;letter-spacing:.06em}
+.detail-external{padding:12px 0;border-bottom:1px solid #1b09b7}
+.detail-resources{display:flex;flex-wrap:wrap;gap:18px 30px;margin:28px 0 45px}
+.detail-collection{margin-block:45px}.detail-collection article{border-top:1px solid #1b09b730;padding:25px 0}.detail-collection h3{font:500 clamp(24px,3vw,34px)/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.035em;margin:12px 0}
+.detail-next{display:flex;justify-content:space-between;gap:40px;border-top:1px solid #1b09b740;padding-top:30px}.detail-next>a:last-child{max-width:65%;font-size:clamp(17px,2.5vw,28px)}.detail-next small{display:block;font-size:10px;text-transform:uppercase;margin-bottom:7px;letter-spacing:.08em}
+.detail-about{max-width:1060px}.detail-about section{margin-block:65px;max-width:800px}
+@media(max-width:560px){.detail-page{padding-top:calc(var(--site-nav-height) + 30px)}.detail-header{margin-top:40px}.detail-page h1{font-size:47px}.detail-content{margin-top:35px}.detail-content p,.detail-role dd,.detail-about section>p:not(.archive-micro){font-size:15px}.detail-role dl>div{grid-template-columns:1fr;gap:9px}.detail-next{flex-direction:column;gap:25px}.detail-next>a:last-child{max-width:100%}}

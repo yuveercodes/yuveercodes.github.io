@@ -1,0 +1,226 @@
+import * as THREE from 'three'
+import { createBookTextures } from './bookTextures.js'
+import { createLeafGeometry, leafProgress, PAGE_HEIGHT, PAGE_WIDTH, poseLeaf } from './bookGeometry.js'
+import { chapterAtProgress } from './bookContent.js'
+
+export function createBookScene(host, { getProgress, onChapter, onReady, onError }) {
+  let renderer
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' })
+  } catch {
+    onError()
+    return () => {}
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  renderer.toneMapping = THREE.NoToneMapping
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.domElement.setAttribute('aria-hidden', 'true')
+  host.appendChild(renderer.domElement)
+
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color('#ffffff')
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100)
+  const book = new THREE.Group()
+  scene.add(book)
+  scene.add(new THREE.AmbientLight(0xffffff, 1.5))
+  const light = new THREE.DirectionalLight(0xffffff, 2)
+  light.position.set(-3, 6, 9)
+  light.castShadow = true
+  light.shadow.mapSize.set(2048, 2048)
+  light.shadow.camera.left = -9
+  light.shadow.camera.right = 9
+  light.shadow.camera.top = 9
+  light.shadow.camera.bottom = -9
+  light.shadow.normalBias = 0.035
+  light.shadow.bias = -0.0002
+  light.shadow.radius = 4
+  scene.add(light)
+
+  const paperMaterial = new THREE.MeshStandardMaterial({ color: '#fffefa', roughness: 1 })
+  const clothMaterial = new THREE.MeshStandardMaterial({ color: '#1b09b7', roughness: 0.9 })
+  const tableMaterial = new THREE.MeshBasicMaterial({ color: '#ffffff' })
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(150, 150), tableMaterial)
+  table.position.z = -0.24
+  scene.add(table)
+  const shadowMaterial = new THREE.ShadowMaterial({ opacity: 0 })
+  const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(150, 150), shadowMaterial)
+  shadowPlane.position.z = -0.238
+  shadowPlane.receiveShadow = true
+  scene.add(shadowPlane)
+
+  function block(width, height, depth, material, x, z) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material)
+    mesh.position.set(x, 0, z)
+    mesh.castShadow = true
+    mesh.receiveShadow = true
+    book.add(mesh)
+    return mesh
+  }
+
+  const rightCover = block(PAGE_WIDTH + 0.1, PAGE_HEIGHT + 0.12, 0.1, clothMaterial, PAGE_WIDTH / 2, -0.12)
+  const rightStack = block(PAGE_WIDTH - 0.015, PAGE_HEIGHT - 0.035, 0.09, paperMaterial, PAGE_WIDTH / 2, -0.055)
+  const leftCover = block(PAGE_WIDTH + 0.1, PAGE_HEIGHT + 0.12, 0.1, clothMaterial, -PAGE_WIDTH / 2, -0.12)
+  const leftStack = block(PAGE_WIDTH - 0.015, PAGE_HEIGHT - 0.035, 0.05, paperMaterial, -PAGE_WIDTH / 2, -0.025)
+  const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.067, 0.067, PAGE_HEIGHT + 0.1, 16), clothMaterial)
+  spine.position.set(0, 0, -0.07)
+  spine.castShadow = true
+  book.add(spine)
+
+  let textures
+  let stopped = false
+  let frame = 0
+  let previousTime = performance.now()
+  let displayedProgress = getProgress()
+  let previousChapter = -1
+  let dirty = true
+  let visible = true
+  const leaves = []
+  const pointer = new THREE.Vector2()
+  const smoothedPointer = new THREE.Vector2()
+  const white = new THREE.Color('#ffffff')
+  const tabletop = new THREE.Color('#ebeaff')
+
+  const resize = () => {
+    const width = Math.max(host.clientWidth, 1)
+    const height = Math.max(host.clientHeight, 1)
+    renderer.setSize(width, height)
+    camera.aspect = width / height
+    camera.updateProjectionMatrix()
+    dirty = true
+  }
+  const observe = new ResizeObserver(resize)
+  observe.observe(host)
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    dirty = true
+  })
+  visibility.observe(host)
+  resize()
+
+  const move = (event) => {
+    if (!visible) return
+    pointer.set(event.clientX / window.innerWidth - 0.5, event.clientY / window.innerHeight - 0.5)
+    dirty = true
+  }
+  window.addEventListener('pointermove', move, { passive: true })
+  const contextLost = (event) => { event.preventDefault(); onError() }
+  renderer.domElement.addEventListener('webglcontextlost', contextLost)
+
+  const update = (now) => {
+    if (stopped) return
+    const delta = Math.min((now - previousTime) / 1000, 0.06)
+    previousTime = now
+    const target = getProgress()
+    const moving = Math.abs(target - displayedProgress) > 0.00002
+    displayedProgress = moving ? THREE.MathUtils.damp(displayedProgress, target, 9, delta) : target
+    const pointerMoving = smoothedPointer.distanceTo(pointer) > 0.0005
+    smoothedPointer.lerp(pointer, 0.08)
+
+    if (visible && (dirty || moving || pointerMoving)) {
+      const zoom = THREE.MathUtils.smoothstep(displayedProgress, 0, 0.15)
+      const opening = leafProgress(displayedProgress, 0)
+      const focusX = PAGE_WIDTH / 2 * (1 - opening)
+      const nearHeight = Math.max(2.1, PAGE_WIDTH / camera.aspect * 0.98)
+      const farHeight = Math.max(PAGE_HEIGHT * 1.3, (PAGE_WIDTH * 2 + 0.8) / camera.aspect * 1.12)
+      const visibleHeight = THREE.MathUtils.lerp(nearHeight, farHeight, zoom)
+      const turnLift = Math.max(0, ...leaves.map((leaf, index) => Math.sin(Math.PI * leafProgress(displayedProgress, index))))
+      const distance = visibleHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * (1 + turnLift * 0.32)
+      const tilt = 0.27 * zoom
+      const focusY = turnLift * 0.55
+      camera.position.set(focusX + zoom * 0.35 + smoothedPointer.x * zoom * 0.15, focusY - distance * tilt + smoothedPointer.y * zoom * 0.09, distance * Math.sqrt(1 - tilt * tilt))
+      camera.lookAt(focusX, focusY, 0)
+      book.rotation.z = -0.045 * zoom
+      tableMaterial.color.copy(white).lerp(tabletop, zoom)
+      scene.background.copy(white).lerp(tabletop, zoom)
+      host.parentElement.style.backgroundColor = `#${tableMaterial.color.getHexString()}`
+      shadowMaterial.opacity = 0.22 * zoom
+      rightCover.visible = zoom > 0.001
+      rightStack.visible = zoom > 0.001
+      spine.visible = zoom > 0.001
+      leftCover.visible = opening > 0.002
+      leftStack.visible = opening > 0.002
+      leftCover.scale.x = Math.max(opening, 0.001)
+      leftCover.position.x = -PAGE_WIDTH / 2 * opening
+      leftStack.scale.x = Math.max(opening, 0.001)
+      leftStack.position.x = -PAGE_WIDTH / 2 * opening
+
+      leaves.forEach((leaf, index) => {
+        const turn = leafProgress(displayedProgress, index)
+        if (leaf.turn !== turn) {
+          poseLeaf(leaf.geometry, turn, index, leaves.length)
+          leaf.turn = turn
+        }
+      })
+
+      const chapter = chapterAtProgress(displayedProgress)
+      if (chapter !== previousChapter) {
+        previousChapter = chapter
+        onChapter(chapter)
+      }
+      host.parentElement.dataset.progress = displayedProgress.toFixed(4)
+      host.parentElement.dataset.chapter = String(chapter)
+      host.parentElement.style.setProperty('--book-progress', displayedProgress)
+      renderer.render(scene, camera)
+      dirty = false
+    }
+    frame = requestAnimationFrame(update)
+  }
+
+  createBookTextures(window.innerWidth < 600).then((loaded) => {
+    if (stopped) { loaded.dispose(); return }
+    textures = loaded
+    loaded.leaves.forEach(([frontTexture, backTexture], index) => {
+      const geometry = createLeafGeometry()
+      const backGeometry = geometry.clone()
+      const uv = backGeometry.attributes.uv
+      for (let vertex = 0; vertex < uv.count; vertex += 1) uv.setX(vertex, 1 - uv.getX(vertex))
+      backGeometry.setAttribute('position', geometry.attributes.position)
+      backGeometry.setAttribute('normal', geometry.attributes.normal)
+      const frontMaterial = index === 0
+        ? new THREE.MeshBasicMaterial({ map: frontTexture, side: THREE.FrontSide })
+        : new THREE.MeshStandardMaterial({ map: frontTexture, roughness: 1, side: THREE.FrontSide })
+      frontMaterial.shadowSide = THREE.DoubleSide
+      const backMaterial = new THREE.MeshStandardMaterial({ map: backTexture, roughness: 1, side: THREE.BackSide })
+      const front = new THREE.Mesh(geometry, frontMaterial)
+      const back = new THREE.Mesh(backGeometry, backMaterial)
+      front.castShadow = true
+      front.receiveShadow = true
+      back.receiveShadow = true
+      front.frustumCulled = false
+      back.frustumCulled = false
+      front.name = `leaf-${index}-front`
+      back.name = `leaf-${index}-back`
+      book.add(front, back)
+      leaves.push({ geometry, turn: -1 })
+    })
+    const finalPage = new THREE.Mesh(createLeafGeometry(), new THREE.MeshStandardMaterial({ map: loaded.finalPage, roughness: 1 }))
+    finalPage.position.z = 0.01
+    book.add(finalPage)
+    frame = requestAnimationFrame(update)
+    onReady()
+  }).catch(() => { if (!stopped) onError() })
+
+  return () => {
+    stopped = true
+    cancelAnimationFrame(frame)
+    observe.disconnect()
+    visibility.disconnect()
+    window.removeEventListener('pointermove', move)
+    renderer.domElement.removeEventListener('webglcontextlost', contextLost)
+    scene.traverse((object) => {
+      object.geometry?.dispose()
+      if (object.material) {
+        const materials = Array.isArray(object.material) ? object.material : [object.material]
+        materials.forEach((material) => material.dispose())
+      }
+    })
+    textures?.dispose()
+    light.shadow.dispose()
+    renderer.dispose()
+    renderer.forceContextLoss()
+    renderer.domElement.remove()
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "links": {
+    "linkedIn": "https://in.linkedin.com/in/yuveer-mulchandani-289b3a1a5",
+    "instagram": "https://www.instagram.com/yuveer.mov/"
+  },
+  "book": {
+    "chapters": [
+      {
+        "id": "introduction",
+        "label": "INTRODUCTION",
+        "title": "AI Student & Researcher. Designing at the intersection.",
+        "preview": "Studying AI at NUS. Making things in code, design, and film.",
+        "paragraphs": [
+          "I’m Yuveer, an AI student at NUS. I’ve built classroom learning aids, worked on a firefighting robot system, and written, shot, and edited my own short film."
+        ]
+      },
+      {
+        "id": "about",
+        "label": "ABOUT ME",
+        "title": "Logic meets imagination.",
+        "preview": "Wildfire models, classroom board games, and the work of explaining them.",
+        "paragraphs": [
+          "I wrote the code and designed the posters.",
+          "InfernoGuard took me from satellite and weather datasets to the first 48 hours of wildfire damage. I built the risk model, then made banners to explain why earlier intervention mattered.",
+          "At SEC Santacruz, the starting point was a lesson that wasn’t working. Storyboards and board games came first; the AutoGen system followed when making them by hand became too slow."
+        ]
+      }
+    ],
+    "artwork": {
+      "insideLeft": "/assets/1.svg",
+      "insideRight": "/assets/2.svg"
+    },
+    "coverLabel": "ABOUT ME",
+    "disciplines": "AI / RESEARCH / DESIGN",
+    "hello": "hello, i’m",
+    "surname": "M U L C H A N D A N I",
+    "title": "AI Researcher and Designer.",
+    "subtitle": "Blending creative and technical disciplines.",
+    "footer": "SELECTED WORKS",
+    "heading": [
+      "Concentrated on",
+      "creating."
+    ],
+    "rightParagraphs": [
+      "On InfernoGuard, I built a risk model from satellite imagery and weather data, then designed banners to explain our solution using statistics and consolidated research about the first 48 hours of the California wildfires.",
+      "At SEC Santacruz, I started out as a volunteer teacher, designed new games and learning aids for the students, and then built a multi-agent system to do the same at a larger scale."
+    ],
+    "name": "Yuveer",
+    "insideByline": "Whether that be literature reviews, graphic design, hackathon projects, or short films, creating new works by combining creativity and technology is central to all I do.",
+    "introHeadline": "What that means in practice"
+  },
+  "projects": [
+    {
+      "id": "infernoguard",
+      "number": "01",
+      "year": "2025",
+      "title": "InfernoGuard",
+      "discipline": "Robotics / AI / System design",
+      "description": "An autonomous swarm-robotics solution designed to combat forest fires at their earliest stages.",
+      "contribution": "I built the risk model, wrote ESP32 code, and turned the first 48 hours of California wildfire data into presentation banners.",
+      "outcome": "2nd nationally (World Robot Olympiad Future Innovators Category)",
+      "cardDetails": [
+        { "label": "Predict", "text": "Temperature, humidity, and satellite imagery inform a forest-fire risk model." },
+        { "label": "Survey", "text": "A drone checks high-risk areas to locate probable fires before they spread rapidly." },
+        { "label": "Respond", "text": "Firebreak robots clear vegetation to contain the fire while extinguishers tackle it directly." }
+      ],
+      "paragraphs": [
+        "InfernoGuard is an autonomous swarm-robotics solution designed to combat forest fires at their earliest stages. A model predicts the likelihood of a forest fire using temperature, humidity, satellite imagery, and other parameters.",
+        "If the risk threshold is crossed, a drone surveys the area to pinpoint any probable fire before it starts spreading rapidly.",
+        "Our swarm consists of two types of autonomous robots: firebreak creators and extinguishers. The firebreak creators cut down and clear vegetation to enclose the fire within a perimeter and prevent its spread. The extinguishers move towards the fire and focus on putting it out.",
+        "The project document and banner designs are available in the folder linked below."
+      ],
+      "contributions": [
+        {
+          "label": "Risk modelling",
+          "detail": "Used satellite imagery and weather datasets to build a risk-analysis model focused on early detection and containment."
+        },
+        {
+          "label": "Code & system design",
+          "detail": "Worked on ESP32 programming and the system connecting satellite analysis, aerial surveys, and the ground robots."
+        },
+        {
+          "label": "Data storytelling",
+          "detail": "Visualized the first 48 hours of the California wildfires in presentation banners, showing the economic and environmental costs of delayed intervention."
+        },
+        {
+          "label": "The pitch",
+          "detail": "Worked on the business plan and presentation for judging. Our team placed second nationally in the WRO Future Innovators Senior category in 2025."
+        }
+      ],
+      "note": {
+        "title": "A question from the judging panel",
+        "text": "Our pitch covered speed and safety. A judge asked about firefighters’ livelihoods. I hadn’t considered that question carefully enough, and it stayed with me after the competition."
+      },
+      "image": "/assets/inferno-poster.png",
+      "resources": [
+        {
+          "label": "Project document & banner designs",
+          "cardLabel": "Project files",
+          "url": "https://drive.google.com/drive/folders/1KlGv16FcxcOARSuzoDnYX6ZQjET7JxQB?usp=sharing"
+        }
+      ]
+    },
+    {
+      "id": "neurodivergent-model",
+      "number": "02",
+      "year": "2024",
+      "title": "AI for neurodivergent learners",
+      "discipline": "Multi-agent AI / AutoGen / Learning aids",
+      "description": "A multi-agent AI system powered by AutoGen that creates tailored learning aids for neurodiverse students.",
+      "contribution": "I designed classroom games and visual learning aids, built the system, and documented a small pilot in a research paper.",
+      "outcome": "Presented at the Indian Young Researchers’ Conference",
+      "cardDetails": [
+        { "label": "Classroom origins", "text": "Volunteer teaching at SEC Santacruz led me to design games and visual learning aids." },
+        { "label": "The system", "text": "AutoGen agents create tailored learning materials, extending an approach I first developed by hand." },
+        { "label": "The pilot", "text": "I implemented a small pilot, collected data, and documented the findings in a research paper." }
+      ],
+      "paragraphs": [
+        "I began volunteer teaching at SEC Santacruz. After struggling to connect with students with disabilities on certain aspects of the curriculum, I began designing games and other visual learning aids to help me teach better.",
+        "I noticed more participation in class, and the students seemed more eager to learn. I wanted to build a system that could create tailored learning aids for individual students at a larger scale.",
+        "I built a multi-agent AI system powered by AutoGen to create tailored learning aids for neurodiverse students. After implementing it in a small pilot, I collected the data and documented my findings in a research paper.",
+        "The paper was presented at the Indian Young Researchers’ Conference and can be read using the link below."
+      ],
+      "contributions": [
+        {
+          "label": "The build",
+          "detail": "Conceptualized, coded, and refined the multi-agent system, combining natural language processing with adaptive learning."
+        },
+        {
+          "label": "Classroom materials",
+          "detail": "Designed storyboards, puzzles, and board games around observations and feedback from students and teachers at SEC Santacruz."
+        },
+        {
+          "label": "Evaluation",
+          "detail": "Implemented the system in a small pilot and collected data to document the findings."
+        },
+        {
+          "label": "Research writing",
+          "detail": "Documented the system and pilot findings in a research paper presented at the Indian Young Researchers’ Conference."
+        }
+      ],
+      "note": {
+        "title": "What I saw in the classroom",
+        "text": "When I began using games and visual learning aids, I noticed more participation in class. The students seemed more eager to learn, which motivated me to build the system."
+      },
+      "resources": [
+        {
+          "label": "Read the research paper",
+          "cardLabel": "Read paper",
+          "url": "https://drive.google.com/file/d/1jtiRbfeiwr5In0Q3YVydiOj0duIL99tv/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-fusion",
+      "number": "03",
+      "year": "2025",
+      "title": "AI in nuclear fusion",
+      "discipline": "Review paper / Magnetic plasma control",
+      "description": "A review of how artificial intelligence can control the magnetic fields that confine and shape plasma in tokamaks.",
+      "contribution": "I studied published approaches to AI-driven plasma control and compiled them into a review paper.",
+      "outcome": "Review paper",
+      "cardDetails": [
+        { "label": "The focus", "text": "Magnetic fields confine and shape plasma inside tokamaks. The review examines AI’s role in controlling them." },
+        { "label": "The sources", "text": "Published research from Google, UC Berkeley, ITER, and other groups working in fusion and AI." },
+        { "label": "The scope", "text": "A literature review bringing together existing research on magnetic plasma control." }
+      ],
+      "exploreLabel": "Explore review",
+      "paragraphs": [
+        "I reviewed how artificial intelligence can help control the magnetic fields that confine and shape plasma inside tokamaks. Maintaining that control is a central challenge in fusion research, as the plasma must remain confined while its conditions change.",
+        "Drawing on published work from Google, UC Berkeley, ITER, and other research groups, I brought these approaches together in my 2025 review paper, The Use of Artificial Intelligence in Nuclear Fusion."
+      ]
+    }
+  ],
+  "projectPage": {
+    "back": "All projects",
+    "role": "My role",
+    "imageCaption": "Presentation design / from the creative portfolio",
+    "linkedIn": "More on LinkedIn",
+    "next": "Next project",
+    "more": "More stories",
+    "missing": "Project not found",
+    "home": "Return to portfolio",
+    "collection": "In this collection"
+  },
+  "home": {
+    "about": "About ",
+    "01": "01",
+    "projects": "Projects ",
+    "02": "02",
+    "education": "Education ",
+    "03": "03",
+    "more": "More ",
+    "04": "04",
+    "lets_connect": "Let’s connect ",
+    "but_theres_more": "But there’s more ",
+    "linkedin": "LinkedIn ",
+    "hello_im": "hello, i’m",
+    "mulchandani": "MULCHANDANI ",
+    "a_little_about_me": "A LITTLE ABOUT ME",
+    "ai_student": "AI student.",
+    "designer_filmmaker": "Designer & filmmaker.",
+    "code": "Code",
+    "craft": "Craft",
+    "ai_robotics_research": "AI · ROBOTICS · RESEARCH",
+    "design_film_story": "DESIGN · FILM · STORY",
+    "about_me": "ABOUT ME",
+    "logic_meets": "Logic meets",
+    "imagination": "imagination.",
+    "building_it": "building it.",
+    "explaining_it": "explaining it.",
+    "i_wrote_the_code_and_designed_the": "I wrote the code and designed the posters.",
+    "infernoguard_took_me_from_satellite_and_weather": "InfernoGuard took me from satellite and weather datasets to the first 48 hours of wildfire damage. I built the risk model, then made banners to explain why earlier intervention mattered.",
+    "at_sec_santacruz_the_starting_point_was": "At SEC Santacruz, the starting point was a lesson that wasn’t working. Storyboards and board games came first; the AutoGen system followed when making them by hand became too slow.",
+    "ai_robotics": "AI & robotics",
+    "visual_design": "Visual design",
+    "film_editing": "Film & editing",
+    "research": "Research",
+    "leadership": "Leadership",
+    "skip_intro": "Skip intro "
+  },
+  "projectSection": {
+    "cardProject": "The project",
+    "cardContribution": "My contribution",
+    "work_in_progress": "AI / NUCLEAR FUSION",
+    "still_working": "magnetic",
+    "on_this_bit": "plasma control.",
+    "the": "THE",
+    "learner": "LEARNER",
+    "schematic_personalized_learning_aids": "SCHEMATIC / PERSONALIZED LEARNING AIDS",
+    "field_study_autonomous_response": "FIELD STUDY / AUTONOMOUS RESPONSE",
+    "01_predict": "01 / PREDICT",
+    "02_survey": "02 / SURVEY",
+    "03_respond": "03 / RESPOND",
+    "satellite_air_ground": "SATELLITE → AIR → GROUND",
+    "ym": "YM—",
+    "explore_project": "Explore project",
+    "02_selected_projects": "02 / FEATURED PROJECTS",
+    "robotics_ai_research": "ROBOTICS / AI / RESEARCH",
+    "recent_work": "RECENT WORK",
+    "projects": "Featured projects",
+    "robots_for_wildfires": "Robots for wildfires.",
+    "ai_for_learning": "AI for learning.",
+    "scroll_to_explore": "SCROLL TO EXPLORE ",
+    "code_design_film": "CODE / DESIGN / FILM",
+    "yuveer_mulchandani": "YUVEER MULCHANDANI ↑",
+    "linkedin": "LinkedIn ",
+    "instagram": "Instagram ",
+    "text": "© ",
+    "continue_to_education": "CONTINUE TO FORMAL EDUCATION ↓",
+    "next_project": "SCROLL TO THE NEXT PROJECT",
+    "learningNodes": [
+      {
+        "label": "01 / LANGUAGE",
+        "title": "NLP"
+      },
+      {
+        "label": "02 / CONTEXT",
+        "title": "ADAPT"
+      },
+      {
+        "label": "03 / SUPPORT",
+        "title": "AGENTS"
+      },
+      {
+        "label": "04 / LEARNING",
+        "title": "PERSONALIZE"
+      }
+    ]
+  },
+  "more": {
+    "8": " 8",
+    "32": "32 ",
+    "04_more_about_me": "04 / MORE ABOUT ME",
+    "film_work_people_home": "FILM / WORK / PEOPLE / HOME",
+    "but_theres": "But there’s ",
+    "more": "more.",
+    "an_original_short_film": "AN ORIGINAL SHORT FILM",
+    "thoughts": "Thoughts",
+    "through": "Through",
+    "the_night": "the Night",
+    "written_directed_shot_edited": "WRITTEN / DIRECTED / SHOT / EDITED",
+    "filmmaking": "FILMMAKING",
+    "a_story_of_my_own": "A story of my own.",
+    "after_making_schoolevent_aftermovies_i_wanted_to": "After making school-event aftermovies, I wanted to try telling a story of my own. I wrote, directed, shot, and edited ",
+    "thoughts_through_the_night": "Thoughts Through the Night",
+    "a_short_film_about_the_private_thoughts": ", a short film about the private thoughts and insecurities of teenage life.",
+    "a_hallway_light_a_reflection_in_glass": "A hallway light, a reflection in glass, and the pace of a cut became ways to tell the story without spelling everything out.",
+    "best_project": "Best Project",
+    "ignition": "Ignition",
+    "50_finalists": "50 finalists",
+    "selected_from_300_submissions": "Selected from 300+ submissions",
+    "more_visual_work_on_instagram": "More visual work on Instagram ",
+    "where_i_started_event_aftermovies": "WHERE I STARTED / EVENT AFTERMOVIES",
+    "i_started_with_schoolevent_aftermovies_editing_the": "I started with school-event aftermovies, editing the rehearsals, backstage moments, and last-minute calls into something the organising team could watch together.",
+    "on_the_job": "ON THE JOB",
+    "work": "Work ",
+    "experience": "experience.",
+    "data_tensorflow": "DATA / TENSORFLOW",
+    "digi1_electronics": "Digi1 Electronics",
+    "columns_of_sales_data": "columns of sales data",
+    "to_key_model_inputs": "to key model inputs",
+    "i_cleaned_inconsistent_sales_records_identified_eight": "I cleaned inconsistent sales records, identified eight critical inputs, and built a TensorFlow neural network to predict approvals.",
+    "approval_processing_went_from_hours_to_minutes": "Approval processing went from hours to minutes.",
+    "ai_discoverability_geo": "AI DISCOVERABILITY / GEO",
+    "reachfaster_ai": "ReachFaster AI",
+    "harvard_undergraduate_venture_tech_summer_program": "Harvard Undergraduate Venture Tech Summer Program",
+    "during_my_internship_i_codeveloped_a_generative": "During my internship, I co-developed a Generative AI Engine Optimization framework to assess website discoverability across search engines and generative AI models.",
+    "the_framework_combined_machine_learning_seo_analytics": "The framework combined machine learning, SEO analytics, and scoring algorithms.",
+    "machine_learning": "Machine learning",
+    "seo_analytics": "SEO analytics",
+    "scoring_algorithms": "Scoring algorithms",
+    "a_little_more_personal": "A LITTLE MORE PERSONAL",
+    "the_other": "The other ",
+    "parts": "parts.",
+    "mentoring_student_leadership": "MENTORING / STUDENT LEADERSHIP",
+    "from_speaker": "From speaker",
+    "to_mentor": "to mentor.",
+    "i_started_in_teded_as_a_nervous": "I started in TED-Ed as a nervous speaker. Later, as Administrative Head at TED-Ed Clubs JNS, I helped a younger speaker rewrite his talk and rehearse after school.",
+    "in_one_rehearsal_he_froze_i_resisted": "In one rehearsal he froze. I resisted giving him the next line and let him find his way through. I went on to serve as ISC Representative on the Student Council, with that rehearsal still in mind.",
+    "volunteering_sec_santacruz": "VOLUNTEERING / SEC SANTACRUZ",
+    "a_classroom": "A classroom",
+    "in_santacruz": "in Santacruz.",
+    "ive_volunteered_with_my_father_since_grade": "I’ve volunteered with my father since Grade 5. At SEC Santacruz, I learned to build lessons around games and pictures when a textbook wasn’t getting through to my class.",
+    "a_student_once_handed_me_a_thankyou": "A student once handed me a thank-you note after a lesson. I kept it in my wallet.",
+    "off_the_clock": "OFF THE CLOCK",
+    "saturday_nights": "Saturday nights",
+    "at_home": "at home.",
+    "saturday_nights_at_home_meant_teen_patti": "Saturday nights at home meant Teen Patti with six of us around the table. My father calculated probabilities; my grandmother was happy to play without looking.",
+    "my_grandfather_pooled_the_winnings_at_the": "My grandfather pooled the winnings at the end. His rule:",
+    "same_house": "“Same house,",
+    "same_winnings": "same winnings.”"
+  },
+  "education": {
+    "4": "4 ",
+    "5": "5 ",
+    "770": "770",
+    "790": "790",
+    "976": "97.6%",
+    "1560": "1560 ",
+    "1600": "/ 1600",
+    "9975": "99.75%",
+    "20242026": "2024–2026",
+    "20262030": "2026–2030",
+    "jamnabai_narsee_school": "Jamnabai Narsee School",
+    "isc_grades_1112": "ISC · Grades 11–12",
+    "all_india_rank_2": "All India Rank 2",
+    "english_mathematics_physics_chemistry_computer_science": "English, Mathematics, Physics, Chemistry, Computer Science",
+    "the_use_of_artificial_intelligence_in_nuclear": "The Use of Artificial Intelligence in Nuclear Fusion",
+    "review_paper": " — review paper.",
+    "bronze_medal_singapore_and_south_asian_schools": "Bronze medal, Singapore and South Asian Schools Math Olympiad.",
+    "highest_marks_in_computer_science_grade_11": "Highest marks in Computer Science, Grade 11.",
+    "overall_academic_excellence_grade_11_awarded_to": "Overall Academic Excellence, Grade 11 — awarded to the highest scorers in the cohort.",
+    "arya_vidya_mandir": "Arya Vidya Mandir",
+    "through_grade_10": "Through Grade 10",
+    "icse_curriculum": "ICSE curriculum",
+    "english_mathematics_physics_chemistry_biology_history_geography": "English, Mathematics, Physics, Chemistry, Biology, History, Geography, Hindi, Computer Science",
+    "top_01_nationwide_in_computer_science_grade": "Top 0.1% nationwide in Computer Science, Grade 10.",
+    "highest_scorer_in_computer_science_and_english": "Highest scorer in Computer Science and English in both Grades 9 and 10.",
+    "overall_academic_excellence_in_both_grades_9": "Overall Academic Excellence in both Grades 9 and 10.",
+    "03_education": "03 / EDUCATION",
+    "currently_at_nus": "CURRENTLY AT NUS",
+    "formal": "Formal ",
+    "education": "education.",
+    "current": "CURRENT",
+    "nus": "NUS",
+    "undergraduate": "UNDERGRADUATE",
+    "national_university": "National University",
+    "of_singapore": " of Singapore",
+    "bachelor_of_computing_in": "Bachelor of Computing in",
+    "artificial_intelligence": "Artificial Intelligence",
+    "subjects": "SUBJECTS",
+    "academic_milestones": "ACADEMIC MILESTONES",
+    "test_scores": "TEST SCORES",
+    "standardized": "Standardized ",
+    "testing": "testing.",
+    "sat": "SAT",
+    "99th_percentile_globally": "99th percentile globally",
+    "reading_writing": "Reading & Writing",
+    "math": "Math",
+    "ap_computer_science_a": "AP Computer Science A",
+    "5_2": "/ 5",
+    "ap_statistics": "AP Statistics"
+  },
+  "bookControls": {
+    "hello_im": "hello, i’m",
+    "mulchandani": "MULCHANDANI ✳",
+    "read_introduction": "Read introduction",
+    "yuveer_mulchandani_ai_student_designer_and_filmmaker": "Yuveer Mulchandani — AI student, designer, and filmmaker",
+    "scroll_to_open": "SCROLL TO OPEN",
+    "continue_to_projects": "CONTINUE TO PROJECTS"
+  }
+}
