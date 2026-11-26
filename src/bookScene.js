@@ -3,7 +3,7 @@ import { createBookTextures } from './bookTextures.js'
 import { createLeafGeometry, leafProgress, PAGE_HEIGHT, PAGE_WIDTH, poseLeaf } from './bookGeometry.js'
 import { chapterAtProgress } from './bookContent.js'
 
-export function createBookScene(host, { getProgress, onChapter, onReady, onError }) {
+export function createBookScene(host, { getProgress, onChapter, onReadingPage, onReady, onError }) {
   let renderer
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' })
@@ -75,11 +75,10 @@ export function createBookScene(host, { getProgress, onChapter, onReady, onError
   let previousTime = performance.now()
   let displayedProgress = getProgress()
   let previousChapter = -1
+  let previousReadingPage = -1
   let dirty = true
   let visible = true
   const leaves = []
-  const pointer = new THREE.Vector2()
-  const smoothedPointer = new THREE.Vector2()
   const white = new THREE.Color('#ffffff')
   const tabletop = new THREE.Color('#ebeaff')
 
@@ -100,12 +99,6 @@ export function createBookScene(host, { getProgress, onChapter, onReady, onError
   visibility.observe(host)
   resize()
 
-  const move = (event) => {
-    if (!visible) return
-    pointer.set(event.clientX / window.innerWidth - 0.5, event.clientY / window.innerHeight - 0.5)
-    dirty = true
-  }
-  window.addEventListener('pointermove', move, { passive: true })
   const contextLost = (event) => { event.preventDefault(); onError() }
   renderer.domElement.addEventListener('webglcontextlost', contextLost)
 
@@ -116,23 +109,31 @@ export function createBookScene(host, { getProgress, onChapter, onReady, onError
     const target = getProgress()
     const moving = Math.abs(target - displayedProgress) > 0.00002
     displayedProgress = moving ? THREE.MathUtils.damp(displayedProgress, target, 9, delta) : target
-    const pointerMoving = smoothedPointer.distanceTo(pointer) > 0.0005
-    smoothedPointer.lerp(pointer, 0.08)
-
-    if (visible && (dirty || moving || pointerMoving)) {
-      const zoom = THREE.MathUtils.smoothstep(displayedProgress, 0, 0.15)
+    if (visible && (dirty || moving)) {
+      const zoom = THREE.MathUtils.smoothstep(displayedProgress, 0, 0.12)
       const opening = leafProgress(displayedProgress, 0)
-      const focusX = PAGE_WIDTH / 2 * (1 - opening)
+      const portrait = window.innerWidth < window.innerHeight
+      const reading = THREE.MathUtils.smoothstep(displayedProgress, 0.36, 0.48)
+      const pagePan = THREE.MathUtils.smoothstep(displayedProgress, 0.65, 0.79)
+      const spreadFocus = PAGE_WIDTH / 2 * (1 - opening)
+      const focusX = THREE.MathUtils.lerp(spreadFocus, THREE.MathUtils.lerp(-PAGE_WIDTH / 2, PAGE_WIDTH / 2, pagePan), portrait ? reading : 0)
       const nearHeight = Math.max(2.1, PAGE_WIDTH / camera.aspect * 0.98)
-      const farHeight = Math.max(PAGE_HEIGHT * 1.3, (PAGE_WIDTH * 2 + 0.8) / camera.aspect * 1.12)
-      const visibleHeight = THREE.MathUtils.lerp(nearHeight, farHeight, zoom)
+      // Keep the turn close on phones, then frame one complete page at a time.
+      const farHeight = portrait
+        ? Math.max(PAGE_HEIGHT * 1.1, PAGE_WIDTH * 1.4 / camera.aspect)
+        : Math.max(PAGE_HEIGHT * 1.15, (PAGE_WIDTH * 2 + 0.4) / camera.aspect)
+      const pageHeight = Math.max(PAGE_HEIGHT * 1.08, PAGE_WIDTH * 1.08 / camera.aspect)
+      const visibleHeight = THREE.MathUtils.lerp(THREE.MathUtils.lerp(nearHeight, farHeight, zoom), pageHeight, portrait ? reading : 0)
       const turnLift = Math.max(0, ...leaves.map((leaf, index) => Math.sin(Math.PI * leafProgress(displayedProgress, index))))
-      const distance = visibleHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * (1 + turnLift * 0.32)
-      const tilt = 0.27 * zoom
-      const focusY = turnLift * 0.55
-      camera.position.set(focusX + zoom * 0.35 + smoothedPointer.x * zoom * 0.15, focusY - distance * tilt + smoothedPointer.y * zoom * 0.09, distance * Math.sqrt(1 - tilt * tilt))
-      camera.lookAt(focusX, focusY, 0)
-      book.rotation.z = -0.045 * zoom
+      const distance = visibleHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * (1 + turnLift * 0.1)
+      // Dolly straight back from the cover's center before introducing the turn.
+      // Transform the target with the book so rotation never shifts the framing.
+      const tilt = 0.18 * opening * (1 - (portrait ? reading : 0))
+      book.rotation.z = -0.025 * opening * (1 - (portrait ? reading : 0))
+      const targetX = focusX * Math.cos(book.rotation.z)
+      const targetY = focusX * Math.sin(book.rotation.z) + turnLift * 0.55
+      camera.position.set(targetX, targetY - distance * tilt, distance * Math.sqrt(1 - tilt * tilt))
+      camera.lookAt(targetX, targetY, 0)
       tableMaterial.color.copy(white).lerp(tabletop, zoom)
       scene.background.copy(white).lerp(tabletop, zoom)
       host.parentElement.style.backgroundColor = `#${tableMaterial.color.getHexString()}`
@@ -161,6 +162,12 @@ export function createBookScene(host, { getProgress, onChapter, onReady, onError
         onChapter(chapter)
       }
       host.parentElement.dataset.progress = displayedProgress.toFixed(4)
+      const readingPage = displayedProgress < 0.36 ? 0 : pagePan < 0.5 ? 1 : 2
+      if (readingPage !== previousReadingPage) {
+        previousReadingPage = readingPage
+        onReadingPage(readingPage)
+      }
+      host.parentElement.dataset.readingPage = String(readingPage)
       host.parentElement.dataset.chapter = String(chapter)
       host.parentElement.style.setProperty('--book-progress', displayedProgress)
       renderer.render(scene, camera)
@@ -208,7 +215,6 @@ export function createBookScene(host, { getProgress, onChapter, onReady, onError
     cancelAnimationFrame(frame)
     observe.disconnect()
     visibility.disconnect()
-    window.removeEventListener('pointermove', move)
     renderer.domElement.removeEventListener('webglcontextlost', contextLost)
     scene.traverse((object) => {
       object.geometry?.dispose()

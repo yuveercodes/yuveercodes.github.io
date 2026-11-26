@@ -32,11 +32,12 @@ html[data-presentation="photobook"] .mobile-menu{position:fixed}
   .book-connect{font-size:23px}
 }
 @media(max-width:560px){
-  .book-scene{inset:65px 0 185px}
+  .photobook-journey{height:400svh}
+  .book-scene{inset:100px 0 115px}
   .book-scroll-note{top:90px;right:17px;font-size:7px}
   .book-caption{inset:auto 16px 24px;display:grid;grid-template-columns:1fr;gap:17px}
   .book-chapter{justify-content:space-between}.book-chapter-label{max-width:none;font-size:8px;text-align:right}  .book-controls{justify-content:space-between}.book-controls :is(button,a),.book-to-projects{width:35px;height:35px}.book-controls .read-spread{width:calc(100% - 88px);font-size:10px}
-  .book-mobile-preview{display:block;position:absolute;bottom:142px;left:20px;right:20px;max-width:390px;font-size:13px;line-height:1.55;color:#1b09b7;text-align:center}
+  .book-mobile-preview{display:none}
   .book-connect{font-size:22px}.book-stage[data-chapter="6"] .book-chapter-label{display:none}
   .book-loading{width:95%;top:43%}.book-loading>span{font-size:28px}.book-loading>strong{font-size:15px}
 }

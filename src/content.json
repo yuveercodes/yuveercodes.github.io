@@ -60,9 +60,18 @@
       "contribution": "I built the risk model, wrote ESP32 code, and turned the first 48 hours of California wildfire data into presentation banners.",
       "outcome": "2nd nationally (World Robot Olympiad Future Innovators Category)",
       "cardDetails": [
-        { "label": "Predict", "text": "Temperature, humidity, and satellite imagery inform a forest-fire risk model." },
-        { "label": "Survey", "text": "A drone checks high-risk areas to locate probable fires before they spread rapidly." },
-        { "label": "Respond", "text": "Firebreak robots clear vegetation to contain the fire while extinguishers tackle it directly." }
+        {
+          "label": "Predict",
+          "text": "Temperature, humidity, and satellite imagery inform a forest-fire risk model."
+        },
+        {
+          "label": "Survey",
+          "text": "A drone checks high-risk areas to locate probable fires before they spread rapidly."
+        },
+        {
+          "label": "Respond",
+          "text": "Firebreak robots clear vegetation to contain the fire while extinguishers tackle it directly."
+        }
       ],
       "paragraphs": [
         "InfernoGuard is an autonomous swarm-robotics solution designed to combat forest fires at their earliest stages. A model predicts the likelihood of a forest fire using temperature, humidity, satellite imagery, and other parameters.",
@@ -99,7 +108,9 @@
           "cardLabel": "Project files",
           "url": "https://drive.google.com/drive/folders/1KlGv16FcxcOARSuzoDnYX6ZQjET7JxQB?usp=sharing"
         }
-      ]
+      ],
+      "cardSummary": "An early-response wildfire system: risk prediction, drone surveys, and firebreak and extinguisher robots.",
+      "cardContribution": "I built the risk model, programmed ESP32s, and designed data-led presentation banners."
     },
     {
       "id": "neurodivergent-model",
@@ -111,9 +122,18 @@
       "contribution": "I designed classroom games and visual learning aids, built the system, and documented a small pilot in a research paper.",
       "outcome": "Presented at the Indian Young Researchers’ Conference",
       "cardDetails": [
-        { "label": "Classroom origins", "text": "Volunteer teaching at SEC Santacruz led me to design games and visual learning aids." },
-        { "label": "The system", "text": "AutoGen agents create tailored learning materials, extending an approach I first developed by hand." },
-        { "label": "The pilot", "text": "I implemented a small pilot, collected data, and documented the findings in a research paper." }
+        {
+          "label": "Classroom origins",
+          "text": "Volunteer teaching at SEC Santacruz led me to design games and visual learning aids."
+        },
+        {
+          "label": "The system",
+          "text": "AutoGen agents create tailored learning materials, extending an approach I first developed by hand."
+        },
+        {
+          "label": "The pilot",
+          "text": "I implemented a small pilot, collected data, and documented the findings in a research paper."
+        }
       ],
       "paragraphs": [
         "I began volunteer teaching at SEC Santacruz. After struggling to connect with students with disabilities on certain aspects of the curriculum, I began designing games and other visual learning aids to help me teach better.",
@@ -149,7 +169,9 @@
           "cardLabel": "Read paper",
           "url": "https://drive.google.com/file/d/1jtiRbfeiwr5In0Q3YVydiOj0duIL99tv/view?usp=sharing"
         }
-      ]
+      ],
+      "cardSummary": "AutoGen agents create tailored learning aids, inspired by volunteer teaching at SEC Santacruz.",
+      "cardContribution": "I designed classroom games, built and piloted the system, and wrote up the findings."
     },
     {
       "id": "nuclear-fusion",
@@ -161,15 +183,26 @@
       "contribution": "I studied published approaches to AI-driven plasma control and compiled them into a review paper.",
       "outcome": "Review paper",
       "cardDetails": [
-        { "label": "The focus", "text": "Magnetic fields confine and shape plasma inside tokamaks. The review examines AI’s role in controlling them." },
-        { "label": "The sources", "text": "Published research from Google, UC Berkeley, ITER, and other groups working in fusion and AI." },
-        { "label": "The scope", "text": "A literature review bringing together existing research on magnetic plasma control." }
+        {
+          "label": "The focus",
+          "text": "Magnetic fields confine and shape plasma inside tokamaks. The review examines AI’s role in controlling them."
+        },
+        {
+          "label": "The sources",
+          "text": "Published research from Google, UC Berkeley, ITER, and other groups working in fusion and AI."
+        },
+        {
+          "label": "The scope",
+          "text": "A literature review bringing together existing research on magnetic plasma control."
+        }
       ],
       "exploreLabel": "Explore review",
       "paragraphs": [
         "I reviewed how artificial intelligence can help control the magnetic fields that confine and shape plasma inside tokamaks. Maintaining that control is a central challenge in fusion research, as the plasma must remain confined while its conditions change.",
         "Drawing on published work from Google, UC Berkeley, ITER, and other research groups, I brought these approaches together in my 2025 review paper, The Use of Artificial Intelligence in Nuclear Fusion."
-      ]
+      ],
+      "cardSummary": "A review of AI for magnetic plasma control in tokamaks, drawing on Google, UC Berkeley, ITER, and others.",
+      "cardContribution": "I compared published approaches and synthesized them in a review paper."
     }
   ],
   "projectPage": {
@@ -266,7 +299,8 @@
         "label": "04 / LEARNING",
         "title": "PERSONALIZE"
       }
-    ]
+    ],
+    "swipe_or_scroll": "Swipe left / scroll to explore"
   },
   "more": {
     "8": " 8",
@@ -380,7 +414,16 @@
     "math": "Math",
     "ap_computer_science_a": "AP Computer Science A",
     "5_2": "/ 5",
-    "ap_statistics": "AP Statistics"
+    "ap_statistics": "AP Statistics",
+    "priorEducation": "Prior education",
+    "priorSchool": "Jamnabai Narsee School",
+    "priorScore": "99.75%",
+    "priorRank": "All India Rank 2 / ISC",
+    "priorMilestones": [
+      "Highest scorer nationwide in English, Computer Science, and Physics (ISC).",
+      "Bronze medal, Singapore and Asian Schools Math Olympiad (SASMO).",
+      "Top 0.1% of scorers nationwide in Computer Science (ICSE)."
+    ]
   },
   "bookControls": {
     "hello_im": "hello, i’m",

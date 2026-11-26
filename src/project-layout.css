@@ -1,6 +1,6 @@
 /* Room for the entire active card, including its link and perspective shadow. */
 .project-archive{height:420svh;padding:0;scroll-margin-top:0}
-.archive-stage{--archive-card-width:min(650px,53vw);--archive-card-height:min(700px,calc(100svh - 200px));position:sticky;top:0;height:100svh;padding:calc(var(--site-nav-height) + 18px) clamp(24px,3.5vw,70px) 22px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.archive-stage{--archive-card-width:min(650px,53vw);--archive-card-height:min(560px,calc(100svh - 200px));position:sticky;top:0;height:100svh;padding:calc(var(--site-nav-height) + 18px) clamp(24px,3.5vw,70px) 22px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
 .archive-topline{flex:none;padding-bottom:17px;font-size:9px}
 .archive-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(235px,24%) minmax(0,1fr);align-items:center;gap:clamp(38px,4vw,65px);width:100%;max-width:1600px;margin:0 auto}
 .archive-intro{position:static;padding:0;min-width:0}
@@ -16,7 +16,7 @@
 .archive-card-positioner{position:absolute;top:0;left:0;width:var(--archive-card-width);height:100%;perspective:1600px;perspective-origin:35% 50%;transform-style:flat;isolation:isolate;will-change:transform}
 .archive-card{height:100%;display:flex;flex-direction:column;box-shadow:-16px 16px 36px #09044c3d,0 1px 0 #fff;backface-visibility:hidden;transform-origin:25% 50%;transform-style:flat}
 .archive-card-image{height:28%;aspect-ratio:auto;flex-shrink:0;min-height:0}
-.archive-card-body{display:flex;flex-direction:column;flex:1;min-height:0;padding:18px 15px 10px;overflow:auto;scrollbar-width:thin}
+.archive-card-body{display:flex;flex-direction:column;flex:1;min-height:0;padding:18px 15px 10px;overflow:visible}
 .archive-card-body>*{flex-shrink:0}
 .project-discipline{margin-bottom:12px;font-size:8px}.archive-card h3{font-size:clamp(30px,2.6vw,40px);line-height:1.1;margin-bottom:18px;letter-spacing:-.05em;overflow-wrap:anywhere}
 .archive-card .project-outcome{font:500 11px/1.5 'Space Grotesk',Arial,sans-serif;margin:0 0 18px;max-width:54ch}
@@ -31,7 +31,7 @@
 .project-source-link svg{flex-shrink:0}
 .archive-card-bottom{margin-top:auto;padding-top:13px;flex-shrink:0}.archive-card-bottom>span:first-child{font-size:8px}
 .archive-card-bottom .project-explore-link{display:inline-flex;align-items:center;gap:12px;padding:8px 0;min-height:38px;font:500 9px/1.5 'Space Grotesk',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.project-explore-link svg{flex-shrink:0;transition:transform .25s}.project-explore-link:hover svg{transform:translate(3px,-3px)}
+.project-explore-link svg{display:block;flex-shrink:0}
 .archive-bottomline{flex:none;min-height:38px;padding-top:16px;font-size:8px}
 .archive-scroll-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:#d9d2ff;transform-origin:left center;pointer-events:none}
 /* Only an explicit reduced-motion preference switches to document flow. */
@@ -88,4 +88,129 @@
 @media(max-height:620px){
   .archive-card-image{height:22%}.archive-card h3{font-size:24px}
   .archive-stack-navigation{margin-top:18px}
+}
+
+/* Concise summaries keep the whole card visible; full accounts live on project pages. */
+.archive-cards{touch-action:pan-y pinch-zoom}
+.archive-card-body{overflow:visible;padding:18px 17px 10px}
+.archive-card-image{height:30%}
+.archive-card h3{font-size:clamp(27px,2.5vw,38px);line-height:1.08;margin-bottom:12px}
+.archive-card .project-outcome{margin-bottom:15px}
+.archive-card-caption{gap:20px;margin-bottom:12px}
+.archive-card-caption h4{margin-bottom:6px}
+.archive-card-caption p{font:400 13px/1.5 'DM Sans',Arial,sans-serif}
+.archive-card-bottom{padding-top:8px;flex-wrap:nowrap}
+.archive-card-bottom .project-explore-link{min-height:44px}
+.archive-project-select button{width:44px;height:44px}
+@media(max-width:850px){
+ .archive-stage{--archive-card-height:calc(100svh - 240px);--archive-card-width:min(650px,calc(100vw - 58px))}
+ .archive-project-select button{width:44px;height:44px}
+ .archive-stack-navigation{bottom:10px}
+ .archive-bottomline{min-height:52px;padding-top:12px;padding-right:157px}
+ .archive-card-image{height:27%}
+}
+@media(max-width:560px){
+ .archive-stage{padding-top:calc(var(--site-nav-height) + 10px);--archive-card-height:calc(100svh - 225px);--archive-card-width:calc(100vw - 42px)}
+ .archive-layout{gap:14px}.archive-topline{padding-bottom:12px}
+ .archive-card-body{padding:13px 12px 4px}.project-discipline{font-size:7px;margin-bottom:8px}
+ .archive-card-image{height:24%}
+ .archive-card h3{font-size:clamp(25px,6.9vw,31px);margin-bottom:8px}
+ .archive-card .project-outcome{font-size:10px;line-height:1.4;margin-bottom:12px}
+ .archive-card-caption{grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+ .archive-card-caption h4{font-size:8px;line-height:1.3;margin-bottom:4px}
+ .archive-card-caption p{font-size:12px;line-height:1.45}
+ .archive-card-bottom{gap:9px;padding-top:4px}
+ .archive-card-bottom .project-explore-link{font-size:8px;gap:5px;white-space:normal;padding-block:5px}
+ .project-source-link{font-size:9px;min-height:44px}
+ .archive-bottomline{font-size:7px;letter-spacing:.04em}
+}
+@media(max-width:560px) and (max-height:740px){
+ .archive-stage{--archive-card-height:calc(100svh - 205px)}
+ .archive-card-image{height:18%}
+ .archive-card-body{padding-top:10px}
+ .archive-card h3{font-size:24px}
+ .archive-card-caption{gap:8px}.archive-card-caption p{font-size:11px;line-height:1.4}
+ .archive-card .project-outcome{margin-bottom:9px}
+}
+@media(max-width:560px) and (max-height:600px){
+ .archive-card-image{display:none}
+ .archive-stage{--archive-card-height:calc(100svh - 195px)}
+}
+@media(min-width:561px) and (max-height:620px){
+ .archive-layout{display:grid;grid-template-columns:minmax(150px,.6fr) minmax(0,1.4fr);align-items:center;gap:25px}
+ .archive-stage{--archive-card-height:calc(100svh - 135px);--archive-card-width:min(650px,57vw)}
+ .archive-card-image{display:none}.archive-card-body{padding:12px 14px 4px}
+ .archive-card h3{font-size:25px}.archive-card .project-outcome{margin-bottom:9px}
+ .archive-card-caption{grid-template-columns:1fr 1fr;gap:14px}.archive-card-caption p{font-size:11px;line-height:1.4}
+ .archive-intro h2{font-size:34px}.archive-intro{display:block}
+ .archive-stack-navigation{position:static;margin-top:20px}
+ .archive-bottomline{min-height:30px;padding-top:7px}
+}
+
+/* Short landscape phones use native horizontal paging and natural card heights. */
+.project-archive[data-layout=carousel]{height:auto}
+.project-archive[data-layout=carousel] .archive-stage{position:relative;height:auto;min-height:100svh;padding-top:calc(var(--site-nav-height) + 16px)}
+.project-archive[data-layout=carousel] .archive-layout{display:block;margin-block:18px}
+.project-archive[data-layout=carousel] .archive-intro{margin-bottom:20px}
+.project-archive[data-layout=carousel] .archive-stack-navigation{position:absolute;right:0;bottom:0;margin:0}
+.project-archive[data-layout=carousel] .archive-cards{display:flex;align-items:stretch;gap:16px;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;padding:0;position:relative}
+.project-archive[data-layout=carousel] .archive-card-positioner{position:relative;flex:0 0 100%;width:100%;height:auto;perspective:none;scroll-snap-align:center;will-change:auto}
+.project-archive[data-layout=carousel] .archive-card{height:100%;transform:none}
+.project-archive[data-layout=carousel] .archive-card-body{padding:18px}
+.project-archive[data-layout=carousel] .archive-card h3{font-size:28px}
+.project-archive[data-layout=carousel] .archive-card-caption p{font-size:13px;line-height:1.5}
+.project-archive[data-layout=carousel] .archive-card-bottom{margin-top:14px}
+.project-archive[data-layout=carousel] .archive-scroll-progress{display:none}
+
+/* Keep the primary action distinct from the supporting document link. */
+.archive-card-bottom .project-explore-link{justify-content:space-between;gap:14px;min-height:44px;padding:11px 16px;border:1px solid #1b09b7;border-radius:5px;background:#1b09b7;color:#fff;font-size:10px;font-weight:600;line-height:1.3;letter-spacing:.04em;white-space:nowrap;transition:background .2s,box-shadow .2s,transform .2s}
+.project-cta-arrow{display:block;flex:none;width:20px;height:20px;overflow:hidden}
+.project-explore-link:focus-visible{outline:2px solid #1b09b7;outline-offset:4px;background:#100473}
+.project-explore-link:focus-visible .project-cta-arrow svg{animation:project-cta-arrow .5s ease both}
+@media(hover:hover) and (pointer:fine){
+ .archive-card-bottom .project-explore-link:hover{background:#100473;box-shadow:0 4px 12px #1b09b72b;transform:translateY(-2px)}
+ .project-explore-link:hover .project-cta-arrow svg{animation:project-cta-arrow .5s ease both}
+}
+@keyframes project-cta-arrow{0%{transform:translate(0,0);opacity:1}45%{transform:translate(110%,-110%);opacity:0}46%{transform:translate(-110%,110%);opacity:0}100%{transform:translate(0,0);opacity:1}}
+@media(max-width:850px){
+ /* Let the heading and footer take their own space before sizing the card. */
+ .project-archive[data-layout=stack][data-motion=full] .archive-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:stretch;gap:16px;margin:16px 0;min-height:0}
+ .project-archive[data-layout=stack][data-motion=full] .archive-cards{height:auto;min-height:0;align-self:center}
+ .archive-topline{align-items:center;gap:12px;line-height:1.6}
+ .archive-topline>span{min-width:0}
+ .archive-topline>svg{flex:none}
+ .archive-intro{min-width:0}
+ .archive-intro h2{width:fit-content;max-width:100%;min-width:0;padding-right:30px;margin:0;font-size:clamp(28px,7.8vw,40px);line-height:1.2;letter-spacing:-.055em;text-wrap:wrap}
+ .archive-title-star{right:0;top:0;font-size:23px;line-height:1}
+ .archive-bottomline{align-items:center;gap:12px;line-height:1.6;min-height:56px;padding-block:10px}
+ .archive-bottomline>span{min-width:0;overflow-wrap:anywhere}
+ .archive-stack-navigation{bottom:14px}
+ .archive-card-bottom{gap:10px;align-items:center}
+ .archive-card-bottom .project-explore-link{padding:10px 12px;gap:8px;font-size:9px}
+ .project-source-link{font-size:9px;line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){
+ .archive-card-bottom .project-explore-link{transition:none}
+ .project-explore-link .project-cta-arrow svg{animation:none!important}
+}
+@media(max-width:560px) and (max-height:600px){
+ .archive-card-caption{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .archive-card-caption p{font-size:11px;line-height:1.4}
+ .archive-card h3{font-size:22px}
+ .archive-card .project-outcome{font-size:9px;line-height:1.4}
+}
+
+/* Overlay natural-height cards instead of stretching white panels to the viewport. */
+.project-archive[data-layout=stack][data-motion=full] .archive-cards{display:grid;height:auto;align-items:center}
+.project-archive[data-layout=stack][data-motion=full] .archive-card-positioner{position:relative;grid-area:1 / 1;height:auto}
+.project-archive[data-motion=full] .archive-card{height:auto}
+.project-archive[data-motion=full] .archive-card-body{flex:none}
+.project-archive[data-motion=full] .archive-card-bottom{margin-top:10px}
+.project-archive[data-motion=full] .archive-card-image{height:clamp(90px,16svh,145px)}
+@media(max-width:560px){
+ .project-archive[data-motion=full] .archive-card-image{height:clamp(75px,13svh,110px)}
+ .project-archive[data-motion=full] .archive-card-bottom{margin-top:6px}
+}
+@media(max-width:560px) and (max-height:740px){
+ .project-archive[data-motion=full] .archive-card-image{height:64px}
 }
