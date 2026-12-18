@@ -1,3 +1,4 @@
+import DecorativeAsterisk from './DecorativeAsterisk.jsx'
 import { useRef, useState } from 'react'
 import { ArrowUpRight, Plus } from 'lucide-react'
 import copy from './content.json'
@@ -54,6 +55,6 @@ export default function Skills() {
         <div className="skills-invitation-copy"><p>{copy.skills.previewTitle}</p><span>{copy.skills.previewHint}</span></div>
       </div>
     </div>
-    <p className="skills-caption archive-micro"><span>{copy.skills.caption}</span><span aria-hidden="true">✳</span></p>
+    <p className="skills-caption archive-micro"><span>{copy.skills.caption}</span><span aria-hidden="true"><DecorativeAsterisk /></span></p>
   </section>
 }

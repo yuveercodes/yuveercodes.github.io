@@ -1,3 +1,4 @@
+import DecorativeAsterisk from './DecorativeAsterisk.jsx'
 import copy from './content.json'
 import './more-about.css'
 import './work-experience.css'
@@ -19,7 +20,7 @@ function ExperienceCard({ id, label, company, contributions, context, tags }) {
 export default function WorkExperience() {
   return <section id="experience" className="chapter-skeleton work-experience" aria-labelledby="experience-title">
     <div className="skeleton-index archive-micro"><span>{copy.workExperience.index}</span><span>{copy.more.on_the_job}</span></div>
-    <div className="skeleton-heading"><h2 id="experience-title">{copy.more.work}<em>{copy.more.experience}</em></h2><span className="skeleton-asterisk" aria-hidden="true">✳</span></div>
+    <div className="skeleton-heading"><h2 id="experience-title">{copy.more.work}<em>{copy.more.experience}</em></h2><span className="skeleton-asterisk" aria-hidden="true"><DecorativeAsterisk /></span></div>
     <div className="more-experience-grid">
       <ExperienceCard id="digi1" label={copy.workExperience.digi1Role} company={copy.more.digi1_electronics}
         contributions={copy.workExperience.digi1Contributions}

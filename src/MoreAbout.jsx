@@ -1,3 +1,4 @@
+import DecorativeAsterisk from './DecorativeAsterisk.jsx'
 import copy from './content.json'
 import { ArrowUpRight } from 'lucide-react'
 import { instagramUrl } from './bookContent.js'
@@ -7,11 +8,11 @@ import './more-about.css'
 export default function MoreAbout() {
   return <section id="beyond" className="chapter-skeleton more-about" aria-labelledby="beyond-title">
     <div className="skeleton-index archive-micro"><span>{copy.more['04_more_about_me']}</span><span>{copy.more.film_work_people_home}</span></div>
-    <div className="skeleton-heading"><h2 id="beyond-title">{copy.more.but_theres}<em>{copy.more.more}</em></h2><span className="skeleton-asterisk" aria-hidden="true">✳</span></div>
+    <div className="skeleton-heading"><h2 id="beyond-title">{copy.more.but_theres}<em>{copy.more.more}</em></h2><span className="skeleton-asterisk" aria-hidden="true"><DecorativeAsterisk /></span></div>
 
     <article className="more-film" aria-labelledby="short-film-title">
       <div className="more-film-art">
-        <div className="more-film-art-top archive-micro"><span>{copy.more.an_original_short_film}</span><span aria-hidden="true">✳</span></div>
+        <div className="more-film-art-top archive-micro"><span>{copy.more.an_original_short_film}</span><span aria-hidden="true"><DecorativeAsterisk /></span></div>
         <h3 id="short-film-title">{copy.more.thoughts}<br /><em>{copy.more.through}<br />{copy.more.the_night}</em></h3>
         <span className="more-film-art-bottom archive-micro">{copy.more.written_directed_shot_edited}</span>
       </div>

@@ -1,3 +1,4 @@
+import DecorativeAsterisk from './DecorativeAsterisk.jsx'
 import copy from './content.json'
 import ProjectArtwork from './ProjectArtwork.jsx'
 import { useEffect, useRef, useState } from 'react'
@@ -109,7 +110,7 @@ function Projects() {
     <div className="archive-topline"><span>{copy.projectSection['02_selected_projects']}</span><span>{copy.projectSection.robotics_ai_research}</span><ArrowDown size={18} strokeWidth={1.2} /></div>
     <div className="archive-layout">
       <div className="archive-intro">
-        <h2 id="projects-title">{copy.projectSection.projects}<span className="archive-title-star" aria-hidden="true">✳</span></h2>
+        <h2 id="projects-title">{copy.projectSection.projects}<span className="archive-title-star" aria-hidden="true"><DecorativeAsterisk /></span></h2>
         <div className="archive-stack-navigation">
           <span className="archive-selection">{copy.projectSection.scroll_to_explore}<ArrowDown size={13} /></span>
           <div className="archive-project-select" role="group" aria-label="Choose a project">{projects.map((project, index) => <button key={project.id} onClick={() => goToProject(index)} aria-label={`Show ${project.title}`} aria-pressed={active === index}>{project.number}</button>)}</div>

@@ -1,3 +1,4 @@
+import DecorativeAsterisk from './DecorativeAsterisk.jsx'
 import copy from './content.json'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
@@ -99,7 +100,7 @@ function Hero({ introComplete }) {
       <motion.div className="hero-brand" initial={false} animate={{ scale: introComplete ? 1 : 1.025 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}>
         <span className="hero-hello">{copy.home.hello_im}</span>
         <div className="hero-name"><img src="/assets/yuveer-name.png" alt="Yuveer — textured blue collage lettering" fetchpriority="high" /></div>
-        <span className="brand-surname">{copy.home.mulchandani}<i>✳</i></span>
+        <span className="brand-surname">{copy.home.mulchandani}<i><DecorativeAsterisk /></i></span>
       </motion.div>
       <div className="hero-bottom">
         <Reveal className="hero-editorial"><span className="micro-label">{copy.home.a_little_about_me}</span><h1>{copy.home.ai_student}<br /><em>{copy.home.designer_filmmaker}</em></h1></Reveal>

@@ -2,21 +2,21 @@
 .formal-education .skeleton-heading{margin:30px 0 26px;align-items:center}
 .formal-education .skeleton-heading h2{min-width:0;font-size:clamp(36px,4.2vw,60px);line-height:1.15}
 .formal-education .skeleton-heading h2 em{line-height:1.15}
-.formal-education .skeleton-asterisk{flex:none}
+.formal-education .skeleton-asterisk{flex:none;display:block;width:1em;height:1em}
 .formal-education .skeleton-asterisk{font-size:45px}
-.education-current{position:relative;display:grid;grid-template-columns:140px 1fr;gap:28px;padding:25px 30px;background:#1b09b7;color:#fff;overflow:hidden}
+.education-current{position:relative;isolation:isolate;display:grid;grid-template-columns:140px minmax(0,1fr);gap:28px;padding:25px 30px;background:#1b09b7;color:#fff;overflow:hidden}
 .education-current-index{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:15px}
 .education-current-tag{font:500 8px/1 'Space Grotesk',Arial,sans-serif;letter-spacing:.1em;border:1px solid #ffffff85;border-radius:999px;padding:6px 9px}
 .education-nus-mark{font:500 62px/.9 'Space Grotesk',Arial,sans-serif;letter-spacing:-.08em}
 .education-current-dates{font:400 11px/1.4 'Space Grotesk',Arial,sans-serif}
-.education-current-content{position:relative;z-index:1}
+.education-current-index,.education-current-content{position:relative;z-index:1;min-width:0}
 .education-current-content>.archive-micro{font-size:8px;color:#d4cdff}
 .education-current h3{font:500 clamp(23px,2.4vw,33px)/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.05em;margin:9px 0 12px}
 .education-desktop-break{display:none}
 .education-current-content>p{font:400 13px/1.5 'Space Grotesk',Arial,sans-serif;margin:0}
 .education-current-content>p br{display:none}
 .education-current-content>p em{font:italic 22px/1.2 'Instrument Serif',Georgia,serif;margin-left:5px}
-.education-current-star{position:absolute;right:15px;bottom:-45px;font:300 180px/1 'Space Grotesk',Arial,sans-serif;color:#ffffff0c;transform:rotate(15deg);pointer-events:none}
+.education-current-star{position:absolute;z-index:0;right:15px;bottom:-45px;width:180px;height:180px;color:#fff;opacity:.05;transform:rotate(15deg);pointer-events:none}
 .education-prior{display:grid;grid-template-columns:1fr 1.2fr;gap:35px;margin-top:24px;padding:24px 0 0;border-top:1px solid #1b09b733}
 .education-prior-heading>.archive-micro{font-size:9px}
 .education-prior h3{font:500 21px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.04em;margin:10px 0}
@@ -33,7 +33,7 @@
  .formal-education .skeleton-heading h2{font-size:clamp(32px,8.5vw,42px);line-height:1.15;letter-spacing:-.05em;text-wrap:wrap}
  .formal-education .skeleton-heading h2 em{display:block;margin-top:2px;line-height:1.15}
  .formal-education .skeleton-asterisk{font-size:32px;margin-top:5px}
- .education-current{grid-template-columns:75px 1fr;gap:18px;padding:20px}
+ .education-current{grid-template-columns:75px minmax(0,1fr);gap:18px;padding:20px}
  .education-nus-mark{font-size:40px}.education-current-index{gap:14px}.education-current-dates{font-size:10px}
  .education-current h3{font-size:23px;margin:7px 0 12px}.education-current-content>p{font-size:11px}.education-current-content>p em{display:block;margin:3px 0 0;font-size:22px}
  .education-prior{grid-template-columns:1fr;gap:18px;margin-top:20px;padding-top:20px}.education-prior h3{font-size:19px}.education-prior-score{font-size:29px}.education-milestones{gap:9px}.education-milestones li{font-size:12px}

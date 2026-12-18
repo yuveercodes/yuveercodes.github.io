@@ -6,6 +6,7 @@
 html{position:relative;scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 *{box-sizing:border-box}
+.decorative-asterisk{display:inline-block;vertical-align:-.125em;flex-shrink:0}
 body{margin:0;min-width:320px;overflow-x:hidden}
 button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit}
