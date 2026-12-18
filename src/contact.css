@@ -1,0 +1,23 @@
+.contact-section{background:#1b09b7;color:#f5f3ff;padding:38px clamp(24px,3.5vw,70px) 0}
+.contact-index{display:flex;justify-content:space-between;gap:24px;border-bottom:1px solid #ffffff40;padding-bottom:24px;font-size:9px}
+.contact-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(40px,7vw,110px);align-items:end;padding:85px 0 95px}
+.contact-intro{min-width:0}
+.contact-intro h2{font:500 clamp(48px,6.5vw,96px)/1.02 'Space Grotesk',Arial,sans-serif;letter-spacing:-.065em;margin:0}
+.contact-intro h2 em{display:block;font:italic 1.12em/1.05 'Instrument Serif',Georgia,serif;letter-spacing:-.03em}
+.contact-intro>p{max-width:370px;font:400 15px/1.8 'DM Sans',Arial,sans-serif;margin:28px 0 0;color:#dcd7ff}
+.contact-channels{min-width:0;padding-bottom:5px}
+.contact-label{display:flex;justify-content:space-between;align-items:center;font-size:9px;margin-bottom:22px}
+.contact-email{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:25px;border-bottom:1px solid #ffffff80;font:400 clamp(20px,2.3vw,35px)/1.4 'Space Grotesk',Arial,sans-serif;letter-spacing:-.045em}
+.contact-email>span{min-width:0;overflow-wrap:anywhere}
+.contact-email>svg{width:32px;height:32px;flex-shrink:0;transition:transform .2s}
+.contact-email:hover>svg{transform:translate(4px,-4px)}
+.contact-socials{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px}
+.contact-socials>a{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 11px/1.5 'Space Grotesk',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:10px 0}
+.contact-socials>a:hover{text-decoration:underline;text-underline-offset:5px}
+.contact-footer{display:flex;align-items:center;gap:24px;border-top:1px solid #ffffff40;padding:25px 0;font:400 9px/1.5 'Space Grotesk',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.contact-footer>span{opacity:.65}
+.contact-back{margin-left:auto;display:flex;align-items:center;gap:12px}
+.contact-section a:focus-visible{outline-color:#fff}
+@media(max-width:850px){.contact-layout{grid-template-columns:1fr;gap:50px;padding:55px 0 60px}.contact-intro h2{font-size:clamp(48px,9vw,76px)}.contact-channels{max-width:620px;width:100%}.contact-email{font-size:clamp(20px,4.5vw,32px)}}
+@media(max-width:560px){.contact-section{padding:30px 22px 0}.contact-index{font-size:8px}.contact-intro>p{font-size:14px}.contact-socials{gap:25px;margin-top:20px}.contact-footer{flex-wrap:wrap;gap:15px;font-size:8px}.contact-back{gap:7px}}
+@media(prefers-reduced-motion:reduce){.contact-email>svg{transition:none}}

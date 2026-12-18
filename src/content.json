@@ -1,7 +1,8 @@
 {
   "links": {
     "linkedIn": "https://in.linkedin.com/in/yuveer-mulchandani-289b3a1a5",
-    "instagram": "https://www.instagram.com/yuveer.mov/"
+    "instagram": "https://www.instagram.com/yuveer.mov/",
+    "email": "yuveer@comp.nus.edu.sg"
   },
   "book": {
     "chapters": [
@@ -101,7 +102,6 @@
         "title": "A question from the judging panel",
         "text": "Our pitch covered speed and safety. A judge asked about firefighters’ livelihoods. I hadn’t considered that question carefully enough, and it stayed with me after the competition."
       },
-      "image": "/assets/inferno-poster.png",
       "resources": [
         {
           "label": "Project document & banner designs",
@@ -110,7 +110,30 @@
         }
       ],
       "cardSummary": "An early-response wildfire system: risk prediction, drone surveys, and firebreak and extinguisher robots.",
-      "cardContribution": "I built the risk model, programmed ESP32s, and designed data-led presentation banners."
+      "cardContribution": "I built the risk model, programmed ESP32s, and designed data-led presentation banners.",
+      "supportingImages": [
+        {
+          "src": "/assets/infernoguard-case-study.png",
+          "alt": "InfernoGuard competition banner presenting the California wildfires case study and the proposed system advantages.",
+          "caption": "California wildfires case study & InfernoGuard overview",
+          "width": 5669,
+          "height": 4252
+        },
+        {
+          "src": "/assets/infernoguard-software-architecture.png",
+          "alt": "InfernoGuard software architecture banner showing prediction, surveillance, detection, and robot response.",
+          "caption": "Software architecture: prediction, surveillance, detection & response",
+          "width": 5669,
+          "height": 4252
+        },
+        {
+          "src": "/assets/infernoguard-research-business-plan.png",
+          "alt": "InfernoGuard banner with research and prototype development photographs, projected cluster costs, and the business plan.",
+          "caption": "Research, development & business plan",
+          "width": 5669,
+          "height": 4252
+        }
+      ]
     },
     {
       "id": "neurodivergent-model",
@@ -202,19 +225,46 @@
         "Drawing on published work from Google, UC Berkeley, ITER, and other research groups, I brought these approaches together in my 2025 review paper, The Use of Artificial Intelligence in Nuclear Fusion."
       ],
       "cardSummary": "A review of AI for magnetic plasma control in tokamaks, drawing on Google, UC Berkeley, ITER, and others.",
-      "cardContribution": "I compared published approaches and synthesized them in a review paper."
+      "cardContribution": "I compared published approaches and synthesized them in a review paper.",
+      "contributions": [
+        {
+          "label": "Literature review",
+          "detail": "Studied published research on AI-driven magnetic plasma control from Google, UC Berkeley, ITER, and other groups."
+        },
+        {
+          "label": "Comparison & synthesis",
+          "detail": "Brought existing approaches together to examine how AI can help confine and shape plasma inside tokamaks."
+        },
+        {
+          "label": "Research writing",
+          "detail": "Compiled the findings in The Use of Artificial Intelligence in Nuclear Fusion, a 2025 review paper."
+        }
+      ]
     }
   ],
   "projectPage": {
     "back": "All projects",
-    "role": "My role",
+    "role": "My contribution",
     "imageCaption": "Presentation design / from the creative portfolio",
     "linkedIn": "More on LinkedIn",
     "next": "Next project",
     "more": "More stories",
     "missing": "Project not found",
     "home": "Return to portfolio",
-    "collection": "In this collection"
+    "collection": "In this collection",
+    "overview": "Overview",
+    "approach": "How it works",
+    "reflection": "Reflection",
+    "resources": "Supporting work",
+    "focus": "Focus",
+    "year": "Year",
+    "outcome": "Outcome",
+    "onThisPage": "On this page",
+    "illustration": "Conceptual illustration",
+    "caseStudy": "Selected project",
+    "reviewApproach": "Review focus",
+    "contact": "Discuss a project",
+    "viewFullSize": "Open full-size image"
   },
   "home": {
     "about": "About ",
@@ -305,8 +355,8 @@
   "more": {
     "8": " 8",
     "32": "32 ",
-    "04_more_about_me": "04 / MORE ABOUT ME",
-    "film_work_people_home": "FILM / WORK / PEOPLE / HOME",
+    "04_more_about_me": "05 / MORE ABOUT ME",
+    "film_work_people_home": "FILM / PEOPLE / HOME",
     "but_theres": "But there’s ",
     "more": "more.",
     "an_original_short_film": "AN ORIGINAL SHORT FILM",
@@ -339,8 +389,8 @@
     "ai_discoverability_geo": "AI DISCOVERABILITY / GEO",
     "reachfaster_ai": "ReachFaster AI",
     "harvard_undergraduate_venture_tech_summer_program": "Harvard Undergraduate Venture Tech Summer Program",
-    "during_my_internship_i_codeveloped_a_generative": "During my internship, I co-developed a Generative AI Engine Optimization framework to assess website discoverability across search engines and generative AI models.",
-    "the_framework_combined_machine_learning_seo_analytics": "The framework combined machine learning, SEO analytics, and scoring algorithms.",
+    "during_my_internship_i_codeveloped_a_generative": "At Reachfaster AI, I researched Generative AI Engine Optimization (GEO): helping products appear in responses from generative AI engines. I co-developed an evaluation rubric and built a prototype to grade product description pages against it.",
+    "the_framework_combined_machine_learning_seo_analytics": "The work translated an emerging area of AI into a practical product assessment tool, strengthening the company's offering with a distinctive selling point.",
     "machine_learning": "Machine learning",
     "seo_analytics": "SEO analytics",
     "scoring_algorithms": "Scoring algorithms",
@@ -419,6 +469,11 @@
     "priorSchool": "Jamnabai Narsee School",
     "priorScore": "99.75%",
     "priorRank": "All India Rank 2 / ISC",
+    "summerProgram": {
+      "title": "Harvard Undergraduate Venture Tech Summer Program",
+      "year": "2025",
+      "summary": "Explored technology entrepreneurship through MBA-style lectures and workshops led by Harvard University undergraduates, with guest lectures from Mark Cuban and Joshua Silverman, whose leadership experience spans Etsy, Skype, and Shopping.com. Applied those technical and business insights during an internship at Reachfaster AI, researching Generative AI Engine Optimization (GEO) and co-developing a rubric and prototype to evaluate product pages for visibility in generative AI responses."
+    },
     "priorMilestones": [
       "Highest scorer nationwide in English, Computer Science, and Physics (ISC).",
       "Bronze medal, Singapore and Asian Schools Math Olympiad (SASMO).",
@@ -432,5 +487,153 @@
     "yuveer_mulchandani_ai_student_designer_and_filmmaker": "Yuveer Mulchandani — AI student, designer, and filmmaker",
     "scroll_to_open": "SCROLL TO OPEN",
     "continue_to_projects": "CONTINUE TO PROJECTS"
+  },
+  "workExperience": {
+    "index": "04 / WORK EXPERIENCE",
+    "digi1Role": "AI Integration Intern",
+    "digi1Context": "Customer retention & AI integration",
+    "digi1Tags": [
+      "Customer analytics",
+      "Dashboards",
+      "AI automation"
+    ],
+    "digi1Contributions": [
+      "Built a customer retention dashboard using 8 years of data covering 300,000+ customers to analyse repeat purchase rates and purchasing patterns.",
+      "Analysed brand- and store-level repeat rates and identified new customers likely to return in the coming months to inform retention planning.",
+      "Applied AI to automate report generation, data reorganisation, and new market analysis across the organisation."
+    ],
+    "reachfasterContributions": [
+      "Researched Generative AI Engine Optimization (GEO) to identify ways to improve product visibility in generative AI responses.",
+      "Co-developed an evaluation rubric to assess product description pages for visibility in generative AI engines.",
+      "Built a prototype to grade product pages against the rubric, translating GEO research into a practical assessment tool and a distinctive selling point for the company."
+    ]
+  },
+  "contact": {
+    "index": "06 / CONTACT",
+    "title": "Contact",
+    "heading": "Get in",
+    "headingAccent": "touch.",
+    "description": "To discuss a project, share an opportunity, or ask about my work, send me an email. You can also connect with me on LinkedIn or explore my visual work on Instagram.",
+    "sayHello": "EMAIL ME",
+    "backToTop": "Back to top"
+  },
+  "skills": {
+    "index": "05 / SKILLS IN PRACTICE",
+    "title": "Skills",
+    "eyebrow": "SCHOOL / PROJECTS / BEYOND",
+    "heading": "Skills, shaped",
+    "headingAccent": "by experience.",
+    "description": "From writing code to working with people, these are the skills I keep developing.",
+    "caption": "SELECTED MOMENTS / SCHOOL, PROJECTS & COMMUNITY",
+    "items": [
+      {
+        "id": "leadership",
+        "title": "Leadership",
+        "experiences": [
+          "Elected President of the Student Council following teacher nomination and a student campaign. Coordinated a 12-person team to organise multiple school events.",
+          "Served as Administrative Head of the Annual World Summit 2025, leading a 9-person team to design and deliver MUN resources, including a website designed and developed entirely by our team."
+        ]
+      },
+      {
+        "id": "research",
+        "title": "Research",
+        "experiences": [
+          "Designed and piloted an AutoGen multi-agent system to create personalised learning aids for neurodiverse students. Collected classroom data and documented the findings in a paper presented at the Indian Young Researchers' Conference.",
+          "Reviewed AI approaches to magnetic plasma control in nuclear fusion, comparing published research from Google, UC Berkeley, ITER, and other groups in a 2025 review paper."
+        ],
+        "links": [
+          {
+            "label": "Learning aids research",
+            "url": "/projects/neurodivergent-model/"
+          },
+          {
+            "label": "Nuclear fusion review",
+            "url": "/projects/nuclear-fusion/"
+          }
+        ]
+      },
+      {
+        "id": "programming",
+        "title": "Programming",
+        "tools": [
+          "Node.js",
+          "MongoDB",
+          "React",
+          "Express",
+          "Next.js",
+          "Vite",
+          "Python",
+          "NumPy",
+          "TensorFlow",
+          "OpenCV",
+          "AutoGen"
+        ],
+        "experiences": [
+          "Built and piloted an AutoGen multi-agent system for tailored learning aids, and programmed ESP32s for InfernoGuard's wildfire response system.",
+          "Contributed to a team-developed MUN website and built a customer retention dashboard, applying programming across web development, AI, robotics, and analytics."
+        ],
+        "links": [
+          {
+            "label": "Explore projects",
+            "url": "/#projects"
+          }
+        ]
+      },
+      {
+        "id": "design",
+        "title": "Design & Film",
+        "experiences": [
+          "Developed a visual practice over four years, spanning menu design, campaign graphics, presentation banners, and school-event aftermovies.",
+          "Wrote, directed, shot, and edited Thoughts Through the Night, a Best Project winner at Ignition and one of 50 finalists selected from 300+ submissions."
+        ],
+        "links": [
+          {
+            "label": "Explore visual portfolio",
+            "url": "https://www.instagram.com/yuveer.mov/"
+          }
+        ]
+      },
+      {
+        "id": "mentoring",
+        "title": "Mentorship and Teaching",
+        "experiences": [
+          "Served as Administrative Head at TED-Ed Clubs JNS, mentoring students as they shaped, rewrote, and rehearsed their talks.",
+          "Taught at SEC Santacruz, adapting lessons into games, storyboards, and visual learning aids for students with disabilities."
+        ],
+        "note": "That classroom experience led me to build a multi-agent AI system for personalised learning aids."
+      },
+      {
+        "id": "data",
+        "title": "Data Analysis",
+        "experiences": [
+          "A love of computer science, mathematics, and physics has shaped my analytical thinking, supported by a strong academic foundation in all three.",
+          "Applied that thinking at Digi1: analysed 8 years of data covering 300,000+ customers to surface brand- and store-level repeat rates and identify customers likely to return."
+        ],
+        "links": [
+          {
+            "label": "See work experience",
+            "url": "/#experience"
+          }
+        ]
+      },
+      {
+        "id": "communication",
+        "title": "Communication",
+        "experiences": [
+          "Explained InfernoGuard's technical approach through presentation banners and a competition pitch. Our team placed second nationally at the World Robot Olympiad in 2025.",
+          "Developed public-speaking experience through TED-Ed and student campaigning, adapting ideas for classmates, teachers, and competition judges."
+        ],
+        "links": [
+          {
+            "label": "Explore InfernoGuard",
+            "url": "/projects/infernoguard/"
+          }
+        ]
+      }
+    ],
+    "detailLabel": "IN PRACTICE",
+    "previewLabel": "THE EXPERIENCE BEHIND THE SKILL",
+    "previewTitle": "Explore a skill.",
+    "previewHint": "Hover over a name or select it to see the projects and people I learned from."
   }
 }

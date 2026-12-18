@@ -1,0 +1,12 @@
+.work-experience{background:#f5f3ff}
+.work-experience .skeleton-heading h2{font-size:clamp(42px,6vw,88px);line-height:1.1}
+.work-experience .more-experience h3{font:500 clamp(27px,3vw,42px)/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.055em;margin:18px 0 25px}
+.experience-card-header{width:100%;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid #1b09b726}
+.experience-card-header>.archive-micro{font-size:9px;line-height:1.6}
+.work-experience .experience-card-header h3{margin-bottom:0}
+.experience-contributions{list-style:disc outside;margin:0;padding-left:18px;font:400 14px/1.8 'DM Sans',Arial,sans-serif}
+.experience-contributions li{padding-left:5px;margin-bottom:20px}
+.experience-contributions li:last-child{margin-bottom:0}
+.experience-card-footer{width:100%;margin-top:auto;padding-top:28px}
+.experience-card-footer>p{margin:0 0 16px;padding-top:20px;border-top:1px solid #1b09b726;font:500 11px/1.6 'Space Grotesk',Arial,sans-serif}
+@media(max-width:560px){.work-experience .skeleton-heading h2 em{display:block}.work-experience .more-experience h3{font-size:31px}}

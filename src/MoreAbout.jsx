@@ -27,12 +27,6 @@ export default function MoreAbout() {
 
     <figure className="more-event-films"><img src="/assets/aftermovie.png" alt="Students on stage at a school event, from Yuveer’s creative portfolio" loading="lazy" /><figcaption><span className="archive-micro">{copy.more.where_i_started_event_aftermovies}</span><p>{copy.more.i_started_with_schoolevent_aftermovies_editing_the}</p></figcaption></figure>
 
-    <div className="more-subheading"><span className="archive-micro">{copy.more.on_the_job}</span><h3>{copy.more.work}<em>{copy.more.experience}</em></h3></div>
-    <div className="more-experience-grid">
-      <article className="more-experience"><span className="archive-micro">{copy.more.data_tensorflow}</span><h4>{copy.more.digi1_electronics}</h4><div className="more-data-stat"><span>{copy.more['32']}<i>→</i>{copy.more['8']}</span><p>{copy.more.columns_of_sales_data}<br />{copy.more.to_key_model_inputs}</p></div><p>{copy.more.i_cleaned_inconsistent_sales_records_identified_eight}</p><p className="more-work-result">{copy.more.approval_processing_went_from_hours_to_minutes}</p></article>
-      <article className="more-experience"><span className="archive-micro">{copy.more.ai_discoverability_geo}</span><h4>{copy.more.reachfaster_ai}</h4><p className="more-program">{copy.more.harvard_undergraduate_venture_tech_summer_program}</p><p>{copy.more.during_my_internship_i_codeveloped_a_generative}</p><p>{copy.more.the_framework_combined_machine_learning_seo_analytics}</p><div className="more-work-tags"><span>{copy.more.machine_learning}</span><span>{copy.more.seo_analytics}</span><span>{copy.more.scoring_algorithms}</span></div></article>
-    </div>
-
     <div className="more-subheading more-people-heading"><span className="archive-micro">{copy.more.a_little_more_personal}</span><h3>{copy.more.the_other}<em>{copy.more.parts}</em></h3></div>
     <div className="more-stories">
       <article className="more-story"><span className="archive-micro">{copy.more.mentoring_student_leadership}</span><h4>{copy.more.from_speaker}<br /><em>{copy.more.to_mentor}</em></h4><p>{copy.more.i_started_in_teded_as_a_nervous}</p><p>{copy.more.in_one_rehearsal_he_froze_i_resisted}</p></article>

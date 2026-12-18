@@ -70,9 +70,10 @@ function Nav() {
           <a href="/#about">{copy.home.about}<span>{copy.home['01']}</span></a>
           <a href="/#projects">{copy.home.projects}<span>{copy.home['02']}</span></a>
           <a href="/#education">{copy.home.education}<span>{copy.home['03']}</span></a>
-          <a href="/#beyond">{copy.home.more}<span>{copy.home['04']}</span></a>
+          <a href="/#experience">{copy.more.work}{copy.more.experience.replace(/\.$/, '')}<span>04</span></a>
+          <a href="/#skills">{copy.skills.title}<span>05</span></a>
         </div>
-        <a className="nav-contact" href={linkedIn} target="_blank" rel="noreferrer">{copy.home.lets_connect}<ArrowUpRight size={16} strokeWidth={1.7} /></a>
+        <a className="nav-contact" href="/#contact">{copy.home.lets_connect}<ArrowUpRight size={16} strokeWidth={1.7} /></a>
         <button className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={25} /> : <Menu size={25} />}</button>
       </nav>
     </header>
@@ -81,8 +82,11 @@ function Nav() {
         <a onClick={close} href="/#about">{copy.home.about}<span>{copy.home['01']}</span></a>
         <a onClick={close} href="/#projects">{copy.home.projects}<span>{copy.home['02']}</span></a>
         <a onClick={close} href="/#education">{copy.home.education}<span>{copy.home['03']}</span></a>
-        <a onClick={close} href="/#beyond">{copy.home.but_theres_more}<span>{copy.home['04']}</span></a>
+        <a onClick={close} href="/#experience">{copy.more.work}{copy.more.experience.replace(/\.$/, '')}<span>04</span></a>
+        <a onClick={close} href="/#skills">{copy.skills.title}<span>05</span></a>
+        <a onClick={close} href="/#contact">{copy.contact.title}<span>06</span></a>
         <a onClick={close} href={linkedIn} target="_blank" rel="noreferrer">{copy.home.linkedin}<ArrowUpRight size={20} /></a>
+        <a onClick={close} href={`mailto:${copy.links.email}`} className="mobile-email">{copy.links.email}<ArrowUpRight size={20} /></a>
       </motion.div>}
     </AnimatePresence>
   </>

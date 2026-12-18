@@ -14,5 +14,9 @@ export default function Education() {
       <div className="education-prior-heading"><span className="archive-micro">{copy.education.priorEducation}</span><h3 id="prior-education-title">{copy.education.priorSchool}</h3><p className="education-prior-score">{copy.education.priorScore}<span>{copy.education.priorRank}</span></p></div>
       <ul className="education-milestones">{copy.education.priorMilestones.map(milestone => <li key={milestone}>{milestone}</li>)}</ul>
     </article>
+    <article className="education-prior education-program" aria-labelledby="summer-program-title">
+      <div className="education-prior-heading"><span className="archive-micro">{copy.education.summerProgram.year}</span><h3 id="summer-program-title">{copy.education.summerProgram.title}</h3></div>
+      <p className="education-program-summary">{copy.education.summerProgram.summary}</p>
+    </article>
   </section>
 }
